@@ -174,6 +174,66 @@ console.log(
     `   entrée ${entrance ? entrance.width.toFixed(2) + ' m de passage libre' : '—'}`,
 );
 
+/**
+ * Dégagement devant l'entrée.
+ *
+ * L'analyse des circulations ne voit pas ce défaut-là : elle ignore les écarts
+ * de moins de 60 cm, qu'elle prend pour du jeu de pose. Un meuble posé à 10 cm
+ * de la façade, en plein devant la porte, lui échappe donc complètement alors
+ * qu'il barre l'entrée. On mesure ici la profondeur réellement libre devant la
+ * porte, sur toute sa largeur : c'est le sas d'entrée, il lui faut au moins
+ * 1,50 m pour qu'un fauteuil entre et tourne.
+ */
+const ENTRANCE_CLEARANCE = 1.5;
+if (entrance) {
+  const w = walls.find((x) => x.id === entrance.wallId);
+  if (!w) {
+    problems.push("l'entrée n'est rattachée à aucun mur");
+  } else {
+    const len = Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y) || 1;
+    const ux = (w.b.x - w.a.x) / len;
+    const uy = (w.b.y - w.a.y) / len;
+    // Normale dirigée vers l'intérieur : celle qui rapproche du centre de la coque.
+    const cx = (shell.x0 + shell.x1) / 2;
+    const cy = (shell.y0 + shell.y1) / 2;
+    const mx = w.a.x + ux * entrance.offset;
+    const my = w.a.y + uy * entrance.offset;
+    let nx = -uy;
+    let ny = ux;
+    if ((cx - mx) * nx + (cy - my) * ny < 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    // On sonde le rectangle devant la porte, pas à pas, sur toute sa largeur.
+    const half = entrance.width / 2 - 0.05; // 5 cm de tolérance aux tableaux
+    let free = ENTRANCE_CLEARANCE;
+    let blocker = '';
+    for (let d = w.thickness / 2 + 0.02; d <= ENTRANCE_CLEARANCE; d += 0.01) {
+      for (let t = -half; t <= half + 1e-9; t += 0.05) {
+        const px = mx + ux * t + nx * d;
+        const py = my + uy * t + ny * d;
+        const hit = itemBoxes.find((b) => px > b.x0 && px < b.x1 && py > b.y0 && py < b.y1);
+        if (hit) {
+          const reach = d - w.thickness / 2;
+          if (reach < free) {
+            free = reach;
+            blocker = hit.label;
+          }
+        }
+      }
+    }
+    console.log(
+      `dégagement d'entrée  ${free >= ENTRANCE_CLEARANCE ? '≥ ' : ''}${free.toFixed(2)} m` +
+        ` sur ${entrance.width.toFixed(2)} m de large   (minimum ${ENTRANCE_CLEARANCE.toFixed(2)} m)`,
+    );
+    if (free < ENTRANCE_CLEARANCE - 0.005) {
+      problems.push(
+        `entrée encombrée : ${free.toFixed(2)} m de dégagement seulement, ${blocker} est en travers`,
+      );
+    }
+  }
+}
+
 if (dressed.length) {
   console.log('');
   console.log(`poteaux habillés   ${dressed.length}`);
