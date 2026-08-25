@@ -237,7 +237,7 @@ Sources utilisées, par ordre d'autorité :
 | Plan d'implantation `hagetmau_2` | lockers Amazon, presse, entrée en pignon, largeurs d'allées visées |
 | Devis RAY-ORG n° DE2026-133 | muraux h. 2200 (module 1000, **tablette 1000 × 470**, 17,12 ml), 8 modules centraux double face h. 2200, 4 têtes de gondole 1,03 ml, modules et têtes h. 1500 |
 | Trame devis TILT | caisse bi-optique, matériel professionnel neuf, 1400 × 1000 × 950 ; îlot fruits et légumes H 155 de 2 ml |
-| Annexe `paniersympahagetmauplan` | nomenclature de mobilier relevée sur une version antérieure du plan : cotes hors tout de l'îlot fruits et légumes (1600 × 2600 × 1200), du présentoir presse (1450 × 400 × 1500), du frigo boissons (560 × 560 × 1950), et **profondeur simple face des têtes de gondole** |
+| Annexe `paniersympahagetmauplan` | nomenclature de mobilier relevée sur le plan validé : cote hors tout de l'îlot fruits et légumes, **1600 × 2600 × 1200** |
 | Dossier technique EPTA n° 260710-6140B | cotes hors tout exactes du froid : EIS 162 HP (1875 × 786 × 2035), EIS 112 HP (1250 × 786 × 2032), Multifreeze Plus Efficia 3P (2100 × 763 × 2033) |
 
 Chaque meuble porte sa **référence de devis**, visible et modifiable dans le panneau
@@ -260,7 +260,7 @@ la ligne visible à cet endroit sur le relevé est une ligne de cote, pas un mur
 | Surface de vente exploitée | 18,00 × 8,00 m, deux files de gondoles, froid en périphérie droite, muraux en périphérie gauche |
 | Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 5 modules simple face à dos plein là où il n'y a pas de mur, puis 8 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
 | Poste de caisse | monté **en comptoir** : la caisse est parallèle à la travée d'alcools forts et décalée de 90 cm devant elle. L'hôte de caisse travaille dans cet intervalle, dos aux bouteilles ; le client ne peut les atteindre qu'en passant derrière le comptoir. Les 90 cm sont un dégagement de service, pas une allée : le contrôle de circulation les écarte |
-| Avant-magasin | **îlot fruits et légumes à droite de l'entrée**, adossé à la devanture : les fruits font l'étalage vu de la rue, et l'approche de la porte reste entièrement dégagée. Le comptoir occupe toute la largeur de gauche, un frigo boissons de 56 cm en bout de comptoir côté client. Presse contre le mur droit, où elle habille le poteau P5 |
+| Avant-magasin | **îlot fruits et légumes au centre, dans l'axe de l'entrée** : c'est le premier univers rencontré et on en fait le tour. À ses cotes réelles — 1600 × 2600 — il est remonté dans la vente et non collé à la façade : il laisse 1,50 m de dégagement devant la porte sur toute la largeur du vantail, et 2,07 m derrière lui jusqu'aux gondoles basses. Le comptoir occupe toute la largeur de gauche, la presse le mur droit, où elle habille le poteau P5. Paniers et chariots se rangent à droite de la porte, contre la vitrine |
 | Façade sur rue | devanture vitrée : vitrine fixe, porte vitrée automatique à deux vantaux, vitrine fixe — d'après le BAT Agelia « Panier Sympa de Hagetmau, mise en situation V2 » |
 | Total | 16,20 × 25,85 m dans œuvre, 144 m² de vente exploitée, 68 m² de vente encore libre, 39,7 m² de réserve |
 
@@ -275,28 +275,33 @@ C'est aussi le seuil utilisé par l'analyse de circulation du logiciel.
 
 | | |
 |---|---|
-| Allées entre gondoles | **1,62 m** rive gauche, **1,54 m** au centre, **1,70 m** rive droite |
+| Allées entre gondoles | **1,62 m** — les trois sont égales |
 | Allée de tête et allée transversale | **1,80 m** |
 | Passage de service vers le fond | 1,94 m |
 | Portes de la réserve | deux passages de 1,50 m |
 | Porte d'entrée automatique | 1,80 m de passage libre, sans seuil ni battant |
 | Portes des bureaux | 0,90 m |
-| Passage le plus étroit du magasin | **1,54 m**, mesuré par le contrôle |
+| Passage le plus étroit du magasin | **1,60 m**, mesuré par le contrôle |
 | Dégagement devant l'entrée | **1,50 m au moins**, sur toute la largeur de la porte |
 
 Le contrôle `npm run verifier:hagetmau` liste les huit passages les plus serrés du
 magasin avec leur position, ce qui permet de vérifier point par point que rien ne
-descend sous le seuil. Sur l'implantation actuelle, les huit tiennent entre 1,54 et
-1,62 m : ce sont les allées entre gondoles et le passage entre la dernière tête de
-gondole et l'îlot fruits et légumes. L'affichage des circulations est activé dès
-l'ouverture du projet.
+descend sous le seuil. Sur l'implantation actuelle, les huit tiennent entre 1,60 et
+1,62 m : ce sont les allées entre gondoles et le passage entre l'îlot fruits et
+légumes et le mur droit. L'affichage des circulations est activé dès l'ouverture du
+projet.
+
+**Le poste de caisse n'est pas mesuré.** Le public n'y passe pas : c'est la place de
+travail de l'hôte de caisse. Ses dégagements sont des dimensions de service, pas des
+allées, et les afficher encombrerait l'avant-magasin de cotes qui ne veulent rien
+dire. L'analyse écarte donc toute mesure qui touche la zone « caisse » — celles qui
+partent du comptoir ou de la travée d'alcools comme celles qui la traversent.
 
 Pour tenir ces largeurs dans 8,00 m de magasin, **tout le froid positif a été
 regroupé sur la rive droite** : la rive gauche ne porte plus que du rayonnage au lieu
 d'un meuble frigorifique de 786 mm. Et le rayonnage est à sa cote réelle — tablette de
 **470 mm utiles**, donc 470 en simple face et 940 en double face, et non les 550 / 1000
-d'un rayonnage standard, tête de gondole comprise, qui est simple face et ne fait donc
-que 470 mm de profondeur. Les allées atteignent ainsi 1,62 / 1,54 / 1,70 m.
+d'un rayonnage standard. Les trois allées atteignent ainsi **1,62 m**.
 Et parce que la réserve se limite à la bande du fond, la surface de vente exploitée
 occupe 18,00 m sur les 25,85 m du magasin : l'avant-magasin dispose de la place de
 manœuvre exigée pour un fauteuil, et la vente atteint 144 m² — sans compter les 68 m²
@@ -306,11 +311,8 @@ encore libres derrière la file de gondoles.
 tombe dans l'emprise d'un meuble, le meuble est posé de façon à l'englober — c'est
 l'habillage de poteau, pratique courante en agencement. **Les cinq poteaux sont
 habillés** : P1 et P2 par la ligne de gondoles simple face à dos plein de la rive
-gauche, P3 par le deuxième module de la travée basse A, P4 par la tête de la travée
-haute B, P5 par le présentoir presse. Deux axes de meuble sont d'ailleurs calés sur un
-poteau plutôt que sur l'allée : l'axe de la file B passe 9 cm à droite du poteau P4,
-et la travée basse A démarre 40 cm plus bas que la travée B pour que son deuxième
-module tombe pile sur P3. Seule la gaine technique (110 × 70) est contournée — on ne
+gauche, P3 par la tête de la travée basse A, P4 par la tête de la travée haute B, P5
+par le présentoir presse. Seule la gaine technique (110 × 70) est contournée — on ne
 coffre pas une gaine dans un meuble frigorifique.
 
 **Ce qui est posé, et l'écart au devis.**
@@ -318,15 +320,14 @@ coffre pas une gaine dans un meuble frigorifique.
 | Poste | Posé | Devis | Écart |
 |---|---|---|---|
 | Muraux h. 2200 | 12 modules + 1 départ à fond perforé | 17,12 ml | −4 ml, faute de mur où les adosser |
+| Présentoir presse | 1 | 1 | conforme |
 | Gondoles simple face à dos plein | 5 modules | — | poste nouveau, remplace les muraux là où il n'y a pas de mur |
 | Gondole alcools forts | 2 modules | — | poste nouveau |
 | Modules centraux h. 2200 | 9 (8 en files + 1 au fond) | 8 | +1 |
 | Têtes de gondole h. 2200 | 5 | 4 | +1 |
-| Modules h. 1500 | 5 (2 en file A, 3 en file B) | 5 | conforme |
-| Têtes de gondole h. 1500 | 3 | 4 | −1 : la travée A meurt sur une joue devant le comptoir, pas sur une tête |
+| Modules h. 1500 | 3 (1 en file A, 2 en file B) | 5 | −2 : le comptoir occupe la fin de la travée A, l'îlot fruits et légumes celle de la travée B |
+| Têtes de gondole h. 1500 | 3 | 4 | −1 : la travée B meurt sur une joue face à l'îlot, pas sur une tête |
 | Îlot fruits et légumes | 1 (1600 × 2600 × 1200) | 1 | conforme |
-| Présentoir presse | 1 (1450 × 400 × 1500) | 1 | conforme |
-| Frigo boissons | 1 (560 × 560 × 1950) | — | poste nouveau, en bout de comptoir |
 | Lockers Amazon | 4,00 ml | — | selon la consigne |
 | Froid positif | **4 meubles de 2 portes** (EIS 112 HP), soit 8 portes | 10 portes en 12 modèles panachés | parc homogène, 2 portes de moins |
 | Froid négatif | **3 meubles de 2 portes** (Multifreeze 2P), soit 6 portes | 6 portes en 2 meubles de 3 portes | même nombre de portes, meubles plus petits |

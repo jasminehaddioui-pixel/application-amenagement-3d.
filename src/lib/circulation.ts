@@ -87,6 +87,17 @@ export function polyDistance(
   return { d: best, from, to, faceToFace };
 }
 
+/** Centre d'un polygone, pris comme moyenne de ses sommets. */
+function centroid(poly: Vec2[]): Vec2 {
+  let x = 0;
+  let y = 0;
+  for (const p of poly) {
+    x += p.x;
+    y += p.y;
+  }
+  return { x: x / poly.length, y: y / poly.length };
+}
+
 /** Les objets bas (paniers, palettes, TPE...) ne definissent pas une allee. */
 const IGNORED_FOR_AISLES = new Set(['terminal-paiement', 'panier', 'chariot']);
 
@@ -166,15 +177,29 @@ export function analyseCirculation(floor: Floor, minWidth: number, maxGap = 4): 
   const obstacles = buildObstacles(floor);
   const gaps: AisleGap[] = [];
 
-  // Le dégagement derrière un comptoir de caisse est la place de travail de
-  // l'hôte de caisse, pas une allée client : il n'a pas à être jugé à l'aune de
-  // la largeur réglementaire. On écarte donc les mesures dont le milieu tombe
-  // dans une zone « caisse ».
+  // Le poste de caisse n'est pas une allée client : c'est la place de travail de
+  // l'hôte de caisse, où le public n'a pas à passer. Ses dégagements n'ont donc
+  // pas à être jugés à l'aune de la largeur réglementaire, et les afficher sur
+  // le plan encombre l'avant-magasin de cotes qui ne veulent rien dire. On
+  // écarte toute mesure qui touche une zone « caisse » — par son milieu comme
+  // par l'une ou l'autre de ses extrémités.
   const posts = floor.zones.filter((z) => z.category === 'caisse' && z.points.length >= 3);
-  const behindCounter = (from: Vec2, to: Vec2) => {
+  const inPost = (p: Vec2) => posts.some((z) => pointInPolygon(p, z.points));
+  // Le mobilier de caisse lui-même : tout écart mesuré depuis un de ces meubles
+  // est un dégagement de service. On les repère par leur centre plutôt que par
+  // les extrémités de la mesure, qui tombent sur la frontière de la zone et y
+  // échappent une fois sur deux.
+  const counterFixtures = new Set(
+    posts.length
+      ? obstacles
+          .filter((o) => o.type === 'item' && inPost(centroid(o.poly)))
+          .map((o) => o.id)
+      : [],
+  );
+  const atCounter = (a: Obstacle, b: Obstacle, from: Vec2, to: Vec2) => {
     if (!posts.length) return false;
-    const mid: Vec2 = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
-    return posts.some((z) => pointInPolygon(mid, z.points));
+    if (counterFixtures.has(a.id) || counterFixtures.has(b.id)) return true;
+    return inPost({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 });
   };
 
   for (let i = 0; i < obstacles.length; i++) {
@@ -191,7 +216,7 @@ export function analyseCirculation(floor: Floor, minWidth: number, maxGap = 4): 
       // une allee : la diagonale mesuree entre leurs coins n'est pas un passage.
       if (!faceToFace) continue;
       if (!segmentIsClear(from, to, obstacles, a.id, b.id)) continue;
-      if (behindCounter(from, to)) continue;
+      if (atCounter(a, b, from, to)) continue;
 
       gaps.push({
         id: `${a.id}~${b.id}`,

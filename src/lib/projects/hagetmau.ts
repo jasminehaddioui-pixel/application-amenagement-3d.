@@ -135,17 +135,12 @@ const SALES_TOP = DIVIDER_Y + DOUBLE_D_CONST;
 
 // Files de gondoles centrales. Les axes sont calés sur les meubles les plus
 // profonds de chaque rive : rayonnage de 470 à gauche, froid de 786 à droite.
-// La file A partage l'espace en trois allées égales. La file B, elle, est calée
-// sur le poteau P4 : décalée de 9 cm à droite de son axe, sa tête de gondole —
-// 470 mm de profondeur — englobe le poteau entièrement. Le poteau disparaît
-// dans le meuble au lieu de couper l'allée, et les trois allées restent à
-// 1,62 / 1,54 / 1,70 m, toutes au-dessus du seuil PMR.
+// Les trois allées sont égales et restent au-dessus du seuil PMR.
 const LEFT_FACE = SHOP_L + MURAL_D_CONST;
 const RIGHT_FACE = XR - 0.786;
 const AISLE = (RIGHT_FACE - LEFT_FACE - 2 * DOUBLE_D_CONST) / 3;
 const RUN_A = LEFT_FACE + AISLE + DOUBLE_D_CONST / 2;
-const P4_X = SHOP_L + 4.95; // axe du poteau P4, au milieu de la vente
-const RUN_B = P4_X + 0.09;
+const RUN_B = RUN_A + DOUBLE_D_CONST + AISLE;
 
 const MODULE = 1.0; // module de gondole (devis RAY-ORG)
 // Le long de la file, une tête de gondole occupe sa LARGEUR (1,03 ml au devis).
@@ -293,9 +288,7 @@ const TG_H: Spec = {
   name: 'Tête de gondole h.2200',
   reference: 'RAY-ORG DE2026-133 — TG 1,03 ml simple face',
   w: TG_LEN,
-  // Une tête de gondole est simple face : sa profondeur est celle d'une
-  // tablette, pas celle d'une gondole centrale.
-  d: SHELF_D,
+  d: DOUBLE_D,
   h: 2.2,
   shelves: 7,
 };
@@ -366,9 +359,9 @@ const LOCKER: Spec = {
 const PRESSE: Spec = {
   catalogId: 'presentoir',
   name: 'Présentoir presse',
-  reference: "Plan d'implantation — zone PRESSE, 1450 × 400 × 1500",
-  w: 1.45,
-  d: 0.4,
+  reference: "Plan d'implantation — zone PRESSE en façade",
+  w: 1.2,
+  d: 0.5,
   h: 1.5,
   color: '#d94fa0',
   shelves: 4,
@@ -393,16 +386,6 @@ const ALCOOLS: Spec = {
   d: MURAL_D_CONST,
   h: 2.2,
   color: '#8d6e63',
-  shelves: 5,
-};
-
-const FRIGO_BOISSONS: Spec = {
-  catalogId: 'frigo-boissons',
-  name: 'Frigo boissons',
-  reference: 'Armoire vitrée, 560 × 560 × 1950',
-  w: 0.56,
-  d: 0.56,
-  h: 1.95,
   shelves: 5,
 };
 
@@ -573,9 +556,8 @@ export function buildHagetmauProject(): Project {
     count: number,
     along: 'y' | 'x' = 'y',
     // Une travée se termine normalement par une tête de gondole à chaque bout.
-    // Quand le bout ne donne pas sur une allée client — ici la file A, qui vient
-    // mourir devant le comptoir de caisse — la tête n'a pas de public : on la
-    // remplace par une simple joue de finition, qui ne prend pas de place.
+    // Quand le bout ne donne pas sur une allée client, la tête n'a pas de
+    // public : on la remplace par une simple joue, qui ne prend pas de place.
     heads: 'both' | 'top' = 'both',
   ): number => {
     const rot = along === 'y' ? 90 : 0;
@@ -645,16 +627,18 @@ export function buildHagetmauProject(): Project {
   zones.push(zone('epicerie', RUN_A - 0.5, highTop, RUN_B - RUN_A + 1, highEnd - highTop));
   zones.push(zone('circulation', SHOP_L, SALES_TOP, XR - SHOP_L, PMR_MAIN_AISLE, 'Allée de tête'));
 
-  // Allée transversale, puis les travées basses côté façade.
+  // Allée transversale, puis les travées basses côté façade. Le deuxième module
+  // de la file A tombe sur le poteau P3 et l'habille.
   // La file B est dégagée de l'entrée et de l'îlot : elle file presque jusqu'à
-  // la façade.
+  // la façade. La file A s'arrête plus tôt pour laisser 1,50 m devant l'îlot.
   const lowTop = 17.75;
-  const lowEnd = gondolaRun(RUN_B, lowTop, GONDOLE_B, TG_B, 3);
-  // La file A démarre 40 cm plus bas pour que son deuxième module tombe pile sur
-  // le poteau P3 et l'habille, et s'arrête sur une joue : le comptoir de caisse
-  // occupe la fin de sa travée, et il lui faut 1,50 m de dégagement en amont —
-  // il en reste 1,63 m.
-  gondolaRun(RUN_A, 18.14, GONDOLE_B, TG_B, 2, 'y', 'top');
+  // La file B perd son dernier module et sa tête avant : l'îlot fruits et
+  // légumes, remonté dans l'axe de l'entrée, prend leur place. Elle se termine
+  // donc sur une joue de finition, face à l'îlot.
+  const lowEnd = gondolaRun(RUN_B, lowTop, GONDOLE_B, TG_B, 2, 'y', 'top');
+  // La file A s'arrête plus tôt : le comptoir de caisse occupe la fin de sa
+  // travée, et il lui faut 1,50 m de dégagement en amont.
+  gondolaRun(RUN_A, lowTop, GONDOLE_B, TG_B, 1);
   zones.push(zone('promo', RUN_A - 0.5, lowTop, RUN_B - RUN_A + 1, lowEnd - lowTop, 'Gondoles basses'));
   zones.push(
     zone('circulation', SHOP_L, highEnd, XR - SHOP_L, lowTop - highEnd, 'Allée transversale'),
@@ -678,35 +662,33 @@ export function buildHagetmauProject(): Project {
     zone('caisse', SHOP_L, caisseY - CAISSE.w / 2 - 0.4, caisseX + CAISSE.d / 2 - SHOP_L, CAISSE.w + 0.8),
   );
 
-  // Un frigo boissons prend place au bout du comptoir, côté client : achat
-  // d'impulsion, sous les yeux de l'hôte de caisse.
-  items.push(
-    put(FRIGO_BOISSONS, caisseX + CAISSE.d / 2 + FRIGO_BOISSONS.d / 2, 23.08, 0),
-  );
-
-  // L'îlot fruits et légumes est posé le long de la façade, à droite de
-  // l'entrée. Il ne peut pas rester dans l'axe de la porte : à 1,60 × 2,60 il y
-  // laisserait un créneau de 40 cm contre le comptoir, inutilisable. Placé
-  // ainsi, il dégage complètement l'approche de la porte — 1,50 m de profondeur
-  // libre sur toute sa largeur — tout en restant le premier univers vu en
-  // entrant.
-  const ilotX = 14.6;
-  const ilotY = 25.15;
+  // L'îlot fruits et légumes reste au centre, dans l'axe de l'entrée : c'est le
+  // premier univers rencontré et on en fait le tour. À ses cotes réelles —
+  // 1600 × 2600 — il ne peut pas rester collé à la façade : il est REMONTÉ dans
+  // la vente, de sorte qu'il laisse 1,50 m de dégagement devant la porte sur
+  // toute la largeur du vantail, et 2,07 m derrière lui jusqu'aux gondoles
+  // basses. Il est décalé de 30 cm à droite de l'axe de la porte pour dégager le
+  // comptoir de caisse.
+  const ilotX = entranceX + 0.3;
+  const ilotY = YF - WALL / 2 - 1.5 - ILOT_FL.w / 2;
   items.push(put(ILOT_FL, ilotX, ilotY, 90));
-  zones.push(zone('fruits', ilotX - ILOT_FL.w / 2 - 0.5, ilotY - ILOT_FL.d / 2 - 0.2, ILOT_FL.d + 0.4, ILOT_FL.w + 0.4));
+  zones.push(
+    zone('fruits', ilotX - ILOT_FL.d / 2 - 0.2, ilotY - ILOT_FL.w / 2 - 0.2, ILOT_FL.d + 0.4, ILOT_FL.w + 0.4),
+  );
 
-  // La presse est plaquée contre le mur droit, face à la vitrine, où elle coiffe
-  // le poteau P5 (coté à 1,85 m de la façade, 50 cm de large). Longue de 1,45 m,
-  // elle commence juste après le dernier module de rayonnage du mur droit.
-  items.push(put(PRESSE, XR - PRESSE.d / 2, 24.5, 90));
+  // La presse remonte contre le mur droit, où elle habille le poteau P5.
+  items.push(put(PRESSE, XR - PRESSE.d / 2, 24.4, 90));
 
+  // Paniers et chariots se rangent à droite de la porte, contre la vitrine :
+  // l'îlot occupe le centre et le comptoir toute la largeur de gauche.
   items.push(
-    put({ catalogId: 'panier', name: 'Paniers', w: 0.45, d: 0.35, h: 0.9 }, 11.1, 23.9, 0),
+    put({ catalogId: 'chariot', name: 'Chariots', w: 0.6, d: 1.0, h: 1.0 }, 13.8, 25.4, 0),
   );
   items.push(
-    put({ catalogId: 'chariot', name: 'Chariots', w: 0.6, d: 1.0, h: 1.0 }, 12.0, 23.2, 0),
+    put({ catalogId: 'panier', name: 'Paniers', w: 0.45, d: 0.35, h: 0.9 }, 14.6, 25.6, 0),
   );
-  zones.push(zone('entree', entranceX - 0.9, YF - 2.2, 1.8, 2.2));
+  // Le sas d'entrée fait exactement le dégagement contrôlé devant la porte.
+  zones.push(zone('entree', entranceX - 0.9, YF - 1.5, 1.8, 1.5));
 
   // ------------------------------------------------------------- le projet
   const now = Date.now();
