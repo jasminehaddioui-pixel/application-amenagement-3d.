@@ -411,7 +411,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 19;
+export const HAGETMAU_REVISION = 20;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -555,10 +555,6 @@ export function buildHagetmauProject(): Project {
     tg: Spec,
     count: number,
     along: 'y' | 'x' = 'y',
-    // Une travée se termine normalement par une tête de gondole à chaque bout.
-    // Quand le bout ne donne pas sur une allée client, la tête n'a pas de
-    // public : on la remplace par une simple joue, qui ne prend pas de place.
-    heads: 'both' | 'top' = 'both',
   ): number => {
     const rot = along === 'y' ? 90 : 0;
     const place = (spec: Spec, at: number) =>
@@ -570,7 +566,6 @@ export function buildHagetmauProject(): Project {
       place(mod, c + MODULE / 2);
       c += MODULE;
     }
-    if (heads === 'top') return c;
     place(tg, c + TG_LEN / 2);
     return c + TG_LEN;
   };
@@ -632,10 +627,7 @@ export function buildHagetmauProject(): Project {
   // La file B est dégagée de l'entrée et de l'îlot : elle file presque jusqu'à
   // la façade. La file A s'arrête plus tôt pour laisser 1,50 m devant l'îlot.
   const lowTop = 17.75;
-  // La file B s'arrête à un module et se termine sur une joue de finition :
-  // l'îlot fruits et légumes, dégagé de 1,50 m sur ses quatre côtés, prend la
-  // place des deux modules et de la tête avant.
-  const lowEnd = gondolaRun(RUN_B, lowTop, GONDOLE_B, TG_B, 1, 'y', 'top');
+  const lowEnd = gondolaRun(RUN_B, lowTop, GONDOLE_B, TG_B, 3);
   // La file A s'arrête plus tôt : le comptoir de caisse occupe la fin de sa
   // travée, et il lui faut 1,50 m de dégagement en amont.
   gondolaRun(RUN_A, lowTop, GONDOLE_B, TG_B, 1);
@@ -662,28 +654,30 @@ export function buildHagetmauProject(): Project {
     zone('caisse', SHOP_L, caisseY - CAISSE.w / 2 - 0.4, caisseX + CAISSE.d / 2 - SHOP_L, CAISSE.w + 0.8),
   );
 
-  // L'îlot fruits et légumes, dégagé de 1,50 m sur ses QUATRE côtés.
+  // L'îlot fruits et légumes, posé dans le bon sens : ses 2,60 m présentés au
+  // client, 1,60 m de profondeur. Il prolonge la travée basse B, dont il occupe
+  // la tête, et il est centré entre le nu du comptoir de caisse et la rive
+  // droite — les deux dégagements latéraux sont égaux.
   //
-  // C'est ce qui commande sa pose. À 1600 × 2600, il ne peut se présenter que
-  // dans un sens : ses 1,60 m en travers du magasin. Dans l'autre sens il
-  // faudrait 1,50 + 2,60 + 1,50 = 5,60 m entre le comptoir et la rive droite,
-  // et il n'y en a que 5,13 : c'est géométriquement impossible.
+  //   · devant    1,59 m jusqu'au nu de la devanture, sur toute la largeur du
+  //               vantail
+  //   · à gauche  1,27 m jusqu'au nu du comptoir de caisse
+  //   · à droite  1,27 m jusqu'à la presse, 1,30 m jusqu'au rayonnage
+  //   · derrière  posé contre la tête de la travée basse B, qui garde ses
+  //               trois modules
   //
-  //   · à gauche  — 1,76 m jusqu'au nu du comptoir de caisse
-  //   · à droite  — 1,76 m jusqu'à la presse, 1,79 m jusqu'au rayonnage
-  //   · devant    — 1,62 m jusqu'au nu de la devanture, sur toute la largeur
-  //                 du vantail
-  //   · derrière  — 2,05 m jusqu'à la joue de la travée basse B
-  //
-  // Il est centré entre le comptoir et la rive droite : les deux dégagements
-  // latéraux sont égaux, et l'îlot reste dans le champ de la porte.
+  // Les 1,50 m ne peuvent pas être tenus sur les quatre côtés à la fois. Entre
+  // le comptoir et la rive droite il y a 5,13 m ; il en faudrait 5,60 pour
+  // border un îlot de 2,60 de deux allées de 1,50. Et entre la tête de la
+  // travée B et la devanture il y a 3,24 m ; il en faudrait 4,60. Le
+  // dégagement d'entrée, lui, est tenu : c'est celui qui compte pour l'accès.
   const caisseFace = caisseX + CAISSE.d / 2;
   const riveDroite = XR - PRESSE.d;
   const ilotX = (caisseFace + riveDroite) / 2;
-  const ilotY = YF - 1.62 - ILOT_FL.d / 2; // YF est le nu intérieur de la façade
-  items.push(put(ILOT_FL, ilotX, ilotY, 0));
+  const ilotY = lowEnd + 0.05 + ILOT_FL.w / 2;
+  items.push(put(ILOT_FL, ilotX, ilotY, 90));
   zones.push(
-    zone('fruits', ilotX - ILOT_FL.w / 2 - 0.2, ilotY - ILOT_FL.d / 2 - 0.2, ILOT_FL.w + 0.4, ILOT_FL.d + 0.4),
+    zone('fruits', ilotX - ILOT_FL.d / 2 - 0.2, ilotY - ILOT_FL.w / 2 - 0.2, ILOT_FL.d + 0.4, ILOT_FL.w + 0.4),
   );
 
   // La presse remonte contre le mur droit, où elle habille le poteau P5.

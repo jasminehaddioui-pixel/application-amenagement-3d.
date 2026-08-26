@@ -260,7 +260,7 @@ la ligne visible à cet endroit sur le relevé est une ligne de cote, pas un mur
 | Surface de vente exploitée | 18,00 × 8,00 m, deux files de gondoles, froid en périphérie droite, muraux en périphérie gauche |
 | Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 5 modules simple face à dos plein là où il n'y a pas de mur, puis 8 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
 | Poste de caisse | monté **en comptoir** : la caisse est parallèle à la travée d'alcools forts et décalée de 90 cm devant elle. L'hôte de caisse travaille dans cet intervalle, dos aux bouteilles ; le client ne peut les atteindre qu'en passant derrière le comptoir. Les 90 cm sont un dégagement de service, pas une allée : le contrôle de circulation les écarte |
-| Avant-magasin | **îlot fruits et légumes au centre, dégagé de 1,50 m sur ses quatre côtés** : 1,76 m jusqu'au comptoir, 1,76 m jusqu'à la presse et 1,79 m jusqu'au rayonnage de la rive droite, 1,62 m jusqu'à la devanture sur toute la largeur du vantail, 2,05 m jusqu'aux gondoles basses. On en fait le tour, c'est le premier univers rencontré. Le comptoir occupe toute la largeur de gauche, la presse le mur droit, où elle habille le poteau P5. Paniers et chariots se rangent contre la vitrine, à droite |
+| Avant-magasin | **îlot fruits et légumes au centre**, posé dans le bon sens — ses 2,60 m présentés au client, 1,60 m de profondeur — et centré entre le comptoir et la rive droite. Il prolonge la travée basse B, dont il occupe la tête : 1,59 m devant lui jusqu'à la devanture, 1,27 m de chaque côté. Le comptoir occupe toute la largeur de gauche, la presse le mur droit, où elle habille le poteau P5. Paniers et chariots se rangent contre la vitrine, à droite |
 | Façade sur rue | devanture vitrée : vitrine fixe, porte vitrée automatique à deux vantaux, vitrine fixe — d'après le BAT Agelia « Panier Sympa de Hagetmau, mise en situation V2 » |
 | Total | 16,20 × 25,85 m dans œuvre, 144 m² de vente exploitée, 68 m² de vente encore libre, 39,7 m² de réserve |
 
@@ -281,14 +281,15 @@ C'est aussi le seuil utilisé par l'analyse de circulation du logiciel.
 | Portes de la réserve | deux passages de 1,50 m |
 | Porte d'entrée automatique | 1,80 m de passage libre, sans seuil ni battant |
 | Portes des bureaux | 0,90 m |
-| Îlot fruits et légumes | **1,50 m minimum sur ses quatre côtés** |
-| Passage le plus étroit du magasin | **1,62 m**, mesuré par le contrôle |
+| Tour de l'îlot fruits et légumes | 1,59 m devant, **1,27 m** de chaque côté |
+| Passage le plus étroit du magasin | **1,26 m**, au droit de l'îlot |
 | Dégagement devant l'entrée | **1,50 m au moins**, sur toute la largeur de la porte |
 
 Le contrôle `npm run verifier:hagetmau` liste les huit passages les plus serrés du
 magasin avec leur position, ce qui permet de vérifier point par point que rien ne
-descend sous le seuil. Sur l'implantation actuelle, les huit sont tous à 1,62 m : ce
-sont les trois allées entre gondoles et le dégagement devant l'îlot fruits et légumes.
+descend sous le seuil. Sur l'implantation actuelle, trois passages sont en dessous, et
+ce sont les trois qui bordent l'îlot fruits et légumes : 1,26 m côté caisse, 1,26 m
+côté presse, 1,29 m côté rayonnage. Tous les autres sont à 1,62 m ou plus.
 L'affichage des circulations est activé dès l'ouverture du projet.
 
 **Le dégagement derrière le comptoir n'est pas mesuré.** Le public n'y passe pas :
@@ -300,11 +301,15 @@ d'un meuble de caisse à un mur ou à un autre meuble de caisse. **La distance d
 comptoir à un meuble de vente reste mesurée** — 1,76 m jusqu'à l'îlot fruits et
 légumes : là, le client passe.
 
-**Pourquoi l'îlot ne peut se présenter que dans un sens.** À 1600 × 2600, dégagé de
-1,50 m de tous côtés, il lui faut 5,60 m entre le nu du comptoir et la rive droite
-s'il est posé en longueur. Il n'y en a que 5,13 : c'est géométriquement impossible. Il
-est donc posé en largeur, ses 1,60 m en travers du magasin, ce qui demande 4,60 m — et
-laisse 26 cm de marge, répartis également de part et d'autre.
+**L'îlot ne peut pas avoir 1,50 m sur ses quatre côtés.** C'est une question de place,
+pas de dessin. Entre le nu du comptoir de caisse et la rive droite il y a **5,13 m** ;
+border un îlot de 2,60 m de deux allées de 1,50 m en demanderait 5,60. Et entre la
+tête de la travée basse B et la devanture il y a **3,24 m** ; il en faudrait 4,60 pour
+loger l'îlot avec 1,50 m devant et 1,50 m derrière. Les trois passages à 1,26 / 1,29 m
+restent au-dessus du minimum réglementaire de 1,20 m, mais en dessous des 1,50 m que
+le plan vise ailleurs. Deux leviers, et deux seulement, les ramèneraient à 1,50 m :
+retirer un module à la travée basse B, ou prendre un îlot moins large. Le premier a
+été écarté — les gondoles gardent leur longueur.
 
 Pour tenir ces largeurs dans 8,00 m de magasin, **tout le froid positif a été
 regroupé sur la rive droite** : la rive gauche ne porte plus que du rayonnage au lieu
@@ -334,8 +339,8 @@ coffre pas une gaine dans un meuble frigorifique.
 | Gondole alcools forts | 2 modules | — | poste nouveau |
 | Modules centraux h. 2200 | 9 (8 en files + 1 au fond) | 8 | +1 |
 | Têtes de gondole h. 2200 | 5 | 4 | +1 |
-| Modules h. 1500 | 2 (1 en file A, 1 en file B) | 5 | −3 : le comptoir occupe la fin de la travée A, l'îlot fruits et légumes celle de la travée B |
-| Têtes de gondole h. 1500 | 3 | 4 | −1 : la travée B meurt sur une joue face à l'îlot, pas sur une tête |
+| Modules h. 1500 | 4 (1 en file A, 3 en file B) | 5 | −1 : le comptoir occupe la fin de la travée A |
+| Têtes de gondole h. 1500 | 4 | 4 | conforme |
 | Îlot fruits et légumes | 1 (1600 × 2600 × 1200) | 1 | conforme |
 | Lockers Amazon | 4,00 ml | — | selon la consigne |
 | Froid positif | **4 meubles de 2 portes** (EIS 112 HP), soit 8 portes | 10 portes en 12 modèles panachés | parc homogène, 2 portes de moins |
