@@ -178,11 +178,15 @@ export function analyseCirculation(floor: Floor, minWidth: number, maxGap = 4): 
   const gaps: AisleGap[] = [];
 
   // Le poste de caisse n'est pas une allée client : c'est la place de travail de
-  // l'hôte de caisse, où le public n'a pas à passer. Ses dégagements n'ont donc
-  // pas à être jugés à l'aune de la largeur réglementaire, et les afficher sur
-  // le plan encombre l'avant-magasin de cotes qui ne veulent rien dire. On
-  // écarte toute mesure qui touche une zone « caisse » — par son milieu comme
-  // par l'une ou l'autre de ses extrémités.
+  // l'hôte de caisse, où le public n'a pas à passer. L'écart entre le comptoir
+  // et le mur derrière lui n'est donc pas une allée, et l'afficher encombre
+  // l'avant-magasin d'une cote qui ne veut rien dire.
+  //
+  // On écarte deux choses, et deux seulement : les mesures qui traversent la
+  // zone « caisse », et celles qui vont d'un meuble de caisse à un mur ou à un
+  // autre meuble de caisse. La distance entre le comptoir et un meuble de
+  // vente — l'îlot fruits et légumes, par exemple — reste mesurée : là, le
+  // client passe.
   const posts = floor.zones.filter((z) => z.category === 'caisse' && z.points.length >= 3);
   const inPost = (p: Vec2) => posts.some((z) => pointInPolygon(p, z.points));
   // Le mobilier de caisse lui-même : tout écart mesuré depuis un de ces meubles
@@ -196,9 +200,11 @@ export function analyseCirculation(floor: Floor, minWidth: number, maxGap = 4): 
           .map((o) => o.id)
       : [],
   );
+  const serviceOnly = (x: Obstacle, other: Obstacle) =>
+    counterFixtures.has(x.id) && (other.type === 'wall' || counterFixtures.has(other.id));
   const atCounter = (a: Obstacle, b: Obstacle, from: Vec2, to: Vec2) => {
     if (!posts.length) return false;
-    if (counterFixtures.has(a.id) || counterFixtures.has(b.id)) return true;
+    if (serviceOnly(a, b) || serviceOnly(b, a)) return true;
     return inPost({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 });
   };
 

@@ -411,7 +411,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 18;
+export const HAGETMAU_REVISION = 19;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -632,10 +632,10 @@ export function buildHagetmauProject(): Project {
   // La file B est dégagée de l'entrée et de l'îlot : elle file presque jusqu'à
   // la façade. La file A s'arrête plus tôt pour laisser 1,50 m devant l'îlot.
   const lowTop = 17.75;
-  // La file B perd son dernier module et sa tête avant : l'îlot fruits et
-  // légumes, remonté dans l'axe de l'entrée, prend leur place. Elle se termine
-  // donc sur une joue de finition, face à l'îlot.
-  const lowEnd = gondolaRun(RUN_B, lowTop, GONDOLE_B, TG_B, 2, 'y', 'top');
+  // La file B s'arrête à un module et se termine sur une joue de finition :
+  // l'îlot fruits et légumes, dégagé de 1,50 m sur ses quatre côtés, prend la
+  // place des deux modules et de la tête avant.
+  const lowEnd = gondolaRun(RUN_B, lowTop, GONDOLE_B, TG_B, 1, 'y', 'top');
   // La file A s'arrête plus tôt : le comptoir de caisse occupe la fin de sa
   // travée, et il lui faut 1,50 m de dégagement en amont.
   gondolaRun(RUN_A, lowTop, GONDOLE_B, TG_B, 1);
@@ -662,18 +662,28 @@ export function buildHagetmauProject(): Project {
     zone('caisse', SHOP_L, caisseY - CAISSE.w / 2 - 0.4, caisseX + CAISSE.d / 2 - SHOP_L, CAISSE.w + 0.8),
   );
 
-  // L'îlot fruits et légumes reste au centre, dans l'axe de l'entrée : c'est le
-  // premier univers rencontré et on en fait le tour. À ses cotes réelles —
-  // 1600 × 2600 — il ne peut pas rester collé à la façade : il est REMONTÉ dans
-  // la vente, de sorte qu'il laisse 1,50 m de dégagement devant la porte sur
-  // toute la largeur du vantail, et 2,07 m derrière lui jusqu'aux gondoles
-  // basses. Il est décalé de 30 cm à droite de l'axe de la porte pour dégager le
-  // comptoir de caisse.
-  const ilotX = entranceX + 0.3;
-  const ilotY = YF - WALL / 2 - 1.5 - ILOT_FL.w / 2;
-  items.push(put(ILOT_FL, ilotX, ilotY, 90));
+  // L'îlot fruits et légumes, dégagé de 1,50 m sur ses QUATRE côtés.
+  //
+  // C'est ce qui commande sa pose. À 1600 × 2600, il ne peut se présenter que
+  // dans un sens : ses 1,60 m en travers du magasin. Dans l'autre sens il
+  // faudrait 1,50 + 2,60 + 1,50 = 5,60 m entre le comptoir et la rive droite,
+  // et il n'y en a que 5,13 : c'est géométriquement impossible.
+  //
+  //   · à gauche  — 1,76 m jusqu'au nu du comptoir de caisse
+  //   · à droite  — 1,76 m jusqu'à la presse, 1,79 m jusqu'au rayonnage
+  //   · devant    — 1,62 m jusqu'au nu de la devanture, sur toute la largeur
+  //                 du vantail
+  //   · derrière  — 2,05 m jusqu'à la joue de la travée basse B
+  //
+  // Il est centré entre le comptoir et la rive droite : les deux dégagements
+  // latéraux sont égaux, et l'îlot reste dans le champ de la porte.
+  const caisseFace = caisseX + CAISSE.d / 2;
+  const riveDroite = XR - PRESSE.d;
+  const ilotX = (caisseFace + riveDroite) / 2;
+  const ilotY = YF - 1.62 - ILOT_FL.d / 2; // YF est le nu intérieur de la façade
+  items.push(put(ILOT_FL, ilotX, ilotY, 0));
   zones.push(
-    zone('fruits', ilotX - ILOT_FL.d / 2 - 0.2, ilotY - ILOT_FL.w / 2 - 0.2, ILOT_FL.d + 0.4, ILOT_FL.w + 0.4),
+    zone('fruits', ilotX - ILOT_FL.w / 2 - 0.2, ilotY - ILOT_FL.d / 2 - 0.2, ILOT_FL.w + 0.4, ILOT_FL.d + 0.4),
   );
 
   // La presse remonte contre le mur droit, où elle habille le poteau P5.
@@ -682,10 +692,10 @@ export function buildHagetmauProject(): Project {
   // Paniers et chariots se rangent à droite de la porte, contre la vitrine :
   // l'îlot occupe le centre et le comptoir toute la largeur de gauche.
   items.push(
-    put({ catalogId: 'chariot', name: 'Chariots', w: 0.6, d: 1.0, h: 1.0 }, 13.8, 25.4, 0),
+    put({ catalogId: 'chariot', name: 'Chariots', w: 0.6, d: 1.0, h: 1.0 }, 15.0, 25.4, 0),
   );
   items.push(
-    put({ catalogId: 'panier', name: 'Paniers', w: 0.45, d: 0.35, h: 0.9 }, 14.6, 25.6, 0),
+    put({ catalogId: 'panier', name: 'Paniers', w: 0.45, d: 0.35, h: 0.9 }, 15.8, 25.6, 0),
   );
   // Le sas d'entrée fait exactement le dégagement contrôlé devant la porte.
   zones.push(zone('entree', entranceX - 0.9, YF - 1.5, 1.8, 1.5));
