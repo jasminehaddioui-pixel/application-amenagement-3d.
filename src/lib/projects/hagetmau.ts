@@ -130,7 +130,11 @@ const PMR_MAIN_AISLE = 1.8;
  * Face arrière de la file de gondoles qui tient lieu de séparation, et face
  * vente de cette même file. La réserve occupe tout ce qui est au-dessus.
  */
-const DIVIDER_Y = 7.05;
+// La file de séparation est reculée de 1,36 m vers le fond : il reste de la
+// place derrière — 2,84 m entre le nu de la réserve et la file — et ce recul
+// rend à l'avant-magasin la profondeur qu'il faut pour border l'îlot fruits et
+// légumes de 1,50 m devant comme derrière.
+const DIVIDER_Y = 5.69;
 const SALES_TOP = DIVIDER_Y + DOUBLE_D_CONST;
 
 // Files de gondoles centrales. Les axes sont calés sur les meubles les plus
@@ -339,9 +343,9 @@ const CAISSE: Spec = {
 const ILOT_FL: Spec = {
   catalogId: 'meuble-promo',
   name: 'Îlot fruits et légumes H.155',
-  reference: 'TILT — îlot F&L, 1600 × 2600 × 1200',
-  w: 1.6,
-  d: 2.6,
+  reference: 'TILT — îlot F&L, 2100 × 1600 × 1200',
+  w: 2.1,
+  d: 1.6,
   h: 1.2,
   color: '#7cb342',
   shelves: 3,
@@ -411,7 +415,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 20;
+export const HAGETMAU_REVISION = 21;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -594,6 +598,9 @@ export function buildHagetmauProject(): Project {
   const frais1 = y + 0.1;
   y = runY(items, EIS_112, XR, 'right', frais1, 2);
   zones.push(zone('frais', XR - 0.9, frais1, 0.9, y - frais1));
+  // Le recul dégage 1,97 m de mur avant la gaine : un mural s'y loge, et les
+  // 87 cm restants laissent l'accès à la gaine technique.
+  runY(items, MURAL, XR, 'right', y + 0.1, 1);
   const frais2 = gaineTop + 1.1 + 0.1; // reprise après la gaine
   y = runY(items, EIS_112, XR, 'right', frais2, 2);
   zones.push(zone('frais', XR - 0.9, frais2, 0.9, y - frais2, 'Frais (suite)'));
@@ -605,7 +612,9 @@ export function buildHagetmauProject(): Project {
   // Le mur de flanc ne commence qu'au droit du mur biais ; au-dessus, la ligne
   // est faite de modules simple face à dos plein, autoportants, qui ferment la
   // vente côté volume libre. Elle coiffe au passage les poteaux P2 et P1.
-  let yl = runY(items, GONDOLE_SF, SHOP_L, 'left', 8.2, 5);
+  // Le départ suit le recul : six modules au lieu de cinq, calés pour coiffer
+  // les poteaux P2 (module 4) et P1 (module 6).
+  let yl = runY(items, GONDOLE_SF, SHOP_L, 'left', 6.9, 6);
   yl = runY(items, MURAL, SHOP_L, 'left', yl + 0.1, 8);
   yl = runY(items, MURAL_PERF, SHOP_L, 'left', yl + 0.1, 1); // pâtisserie
   // Les alcools forts terminent la rive, juste derrière la caisse : sous
@@ -623,14 +632,15 @@ export function buildHagetmauProject(): Project {
   zones.push(zone('circulation', SHOP_L, SALES_TOP, XR - SHOP_L, PMR_MAIN_AISLE, 'Allée de tête'));
 
   // Allée transversale, puis les travées basses côté façade. Le deuxième module
-  // de la file A tombe sur le poteau P3 et l'habille.
-  // La file B est dégagée de l'entrée et de l'îlot : elle file presque jusqu'à
-  // la façade. La file A s'arrête plus tôt pour laisser 1,50 m devant l'îlot.
-  const lowTop = 17.75;
+  // La file B garde ses trois modules et ses deux têtes, et vient mourir à
+  // 1,50 m derrière l'îlot fruits et légumes.
+  const lowTop = 16.39;
   const lowEnd = gondolaRun(RUN_B, lowTop, GONDOLE_B, TG_B, 3);
-  // La file A s'arrête plus tôt : le comptoir de caisse occupe la fin de sa
-  // travée, et il lui faut 1,50 m de dégagement en amont.
-  gondolaRun(RUN_A, lowTop, GONDOLE_B, TG_B, 1);
+  // La file A démarre 61 cm plus bas que la file B : c'est ce qu'il faut pour
+  // que sa tête avant tombe sur le poteau P3 et l'habille, tout en laissant
+  // 1,74 m entre son bout et le comptoir de caisse. Elle gagne un module au
+  // passage.
+  gondolaRun(RUN_A, 17.0, GONDOLE_B, TG_B, 2);
   zones.push(zone('promo', RUN_A - 0.5, lowTop, RUN_B - RUN_A + 1, lowEnd - lowTop, 'Gondoles basses'));
   zones.push(
     zone('circulation', SHOP_L, highEnd, XR - SHOP_L, lowTop - highEnd, 'Allée transversale'),
@@ -654,30 +664,32 @@ export function buildHagetmauProject(): Project {
     zone('caisse', SHOP_L, caisseY - CAISSE.w / 2 - 0.4, caisseX + CAISSE.d / 2 - SHOP_L, CAISSE.w + 0.8),
   );
 
-  // L'îlot fruits et légumes, posé dans le bon sens : ses 2,60 m présentés au
-  // client, 1,60 m de profondeur. Il prolonge la travée basse B, dont il occupe
-  // la tête, et il est centré entre le nu du comptoir de caisse et la rive
-  // droite — les deux dégagements latéraux sont égaux.
+  // L'îlot fruits et légumes, dans le bon sens — ses 2,10 m de façade présentés
+  // au client, 1,60 m de profondeur — et dégagé de 1,50 m sur ses QUATRE côtés.
   //
-  //   · devant    1,59 m jusqu'au nu de la devanture, sur toute la largeur du
-  //               vantail
-  //   · à gauche  1,27 m jusqu'au nu du comptoir de caisse
-  //   · à droite  1,27 m jusqu'à la presse, 1,30 m jusqu'au rayonnage
-  //   · derrière  posé contre la tête de la travée basse B, qui garde ses
-  //               trois modules
+  //   · derrière   1,50 m jusqu'à la tête de la travée basse B
+  //   · devant     1,50 m jusqu'au nu de la devanture, sur toute la largeur du
+  //                vantail
+  //   · à gauche   1,51 m jusqu'au nu du comptoir de caisse
+  //   · à droite   1,51 m jusqu'à la presse, 1,55 m jusqu'au rayonnage
   //
-  // Les 1,50 m ne peuvent pas être tenus sur les quatre côtés à la fois. Entre
-  // le comptoir et la rive droite il y a 5,13 m ; il en faudrait 5,60 pour
-  // border un îlot de 2,60 de deux allées de 1,50. Et entre la tête de la
-  // travée B et la devanture il y a 3,24 m ; il en faudrait 4,60. Le
-  // dégagement d'entrée, lui, est tenu : c'est celui qui compte pour l'accès.
+  // Il a fallu les deux mouvements pour y arriver. Le recul de l'aménagement
+  // porte de 3,24 à 4,60 m la profondeur entre la travée B et la devanture,
+  // exactement ce qu'exigent 1,50 + 1,60 + 1,50. Et l'îlot est ramené de 2,60 à
+  // 2,10 m de façade : entre le comptoir et la rive droite il n'y a que 5,13 m,
+  // et il en faudrait 5,60 pour border 2,60 m de deux allées de 1,50. À 2,10 m
+  // l'îlot occupe toute la place disponible — le maximum théorique est 2,13 m,
+  // et on ne dessine pas un meuble au millimètre.
+  //
+  // Il est centré entre le comptoir et la rive droite : les deux dégagements
+  // latéraux sont égaux, et l'îlot reste dans le champ de la porte.
   const caisseFace = caisseX + CAISSE.d / 2;
   const riveDroite = XR - PRESSE.d;
   const ilotX = (caisseFace + riveDroite) / 2;
-  const ilotY = lowEnd + 0.05 + ILOT_FL.w / 2;
-  items.push(put(ILOT_FL, ilotX, ilotY, 90));
+  const ilotY = lowEnd + PMR_AISLE + ILOT_FL.d / 2;
+  items.push(put(ILOT_FL, ilotX, ilotY, 0));
   zones.push(
-    zone('fruits', ilotX - ILOT_FL.d / 2 - 0.2, ilotY - ILOT_FL.w / 2 - 0.2, ILOT_FL.d + 0.4, ILOT_FL.w + 0.4),
+    zone('fruits', ilotX - ILOT_FL.w / 2 - 0.2, ilotY - ILOT_FL.d / 2 - 0.2, ILOT_FL.w + 0.4, ILOT_FL.d + 0.4),
   );
 
   // La presse remonte contre le mur droit, où elle habille le poteau P5.
