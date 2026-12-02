@@ -258,7 +258,7 @@ la ligne visible à cet endroit sur le relevé est une ligne de cote, pas un mur
 | Reste du volume, hors vente implantée | **de la surface de vente non aménagée**, 68 m². Ce n'est pas de la réserve : c'est du volume disponible, comptabilisé à part de la surface exploitée |
 | Fond de la vente | **4,00 ml de lockers Amazon** côté gauche, un passage de service de 1,97 m, puis une gondole double face adossée au mur droit : c'est le mobilier qui ferme la vente, il n'y a pas de cloison |
 | Surface de vente exploitée | 19,40 × 8,00 m, deux files de gondoles, froid en périphérie droite, muraux en périphérie gauche |
-| Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 5 modules simple face à dos plein là où il n'y a pas de mur, puis 8 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
+| Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 6 modules simple face à dos plein là où il n'y a pas de mur, **un frigo deux portes**, puis 7 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
 | Poste de caisse | monté **en comptoir** : la caisse est parallèle à la travée d'alcools forts et décalée de 90 cm devant elle. L'hôte de caisse travaille dans cet intervalle, dos aux bouteilles ; le client ne peut les atteindre qu'en passant derrière le comptoir. Les 90 cm sont un dégagement de service, pas une allée : le contrôle de circulation les écarte |
 | Avant-magasin | **îlot fruits et légumes au centre**, 2100 × 1600 × 1200, ses 2,10 m de façade présentés au client, centré entre le comptoir et la rive droite et **dégagé de 1,50 m sur ses quatre côtés**. Le comptoir occupe toute la largeur de gauche, la presse le mur droit, où elle habille le poteau P5. Paniers et chariots se rangent contre la vitrine, à droite |
 | Façade sur rue | devanture vitrée : vitrine fixe, porte vitrée automatique à deux vantaux, vitrine fixe — d'après le BAT Agelia « Panier Sympa de Hagetmau, mise en situation V2 » |
@@ -275,7 +275,7 @@ C'est aussi le seuil utilisé par l'analyse de circulation du logiciel.
 
 | | |
 |---|---|
-| Allées entre gondoles | **1,62 m** — les trois sont égales |
+| Allées entre gondoles | **1,52 m** — les trois sont égales ; 1,83 m le long du rayonnage de la rive gauche |
 | Allée de tête et allée transversale | **1,80 m** |
 | Passage de service vers le fond | 1,94 m |
 | Portes de la réserve | deux passages de 1,50 m |
@@ -289,7 +289,7 @@ Le contrôle `npm run verifier:hagetmau` liste les huit passages les plus serré
 magasin avec leur position, ce qui permet de vérifier point par point que rien ne
 descend sous le seuil. Sur l'implantation actuelle, aucun n'est en dessous : le plus
 serré est à 1,50 m — c'est le tour de l'îlot fruits et légumes — et les allées entre
-gondoles sont à 1,62 m. L'affichage des circulations est activé dès l'ouverture du
+gondoles sont à 1,52 m. L'affichage des circulations est activé dès l'ouverture du
 projet.
 
 **Le dégagement derrière le comptoir n'est pas mesuré.** Le public n'y passe pas :
@@ -317,11 +317,19 @@ border 2,60 m de deux allées de 1,50 en demanderait 5,60. À 2,10 m il reste 1,
 chaque côté — l'îlot occupe toute la place disponible, le maximum théorique étant
 2,13 m, et on ne dessine pas un meuble au millimètre.
 
-Pour tenir ces largeurs dans 8,00 m de magasin, **tout le froid positif a été
-regroupé sur la rive droite** : la rive gauche ne porte plus que du rayonnage au lieu
-d'un meuble frigorifique de 786 mm. Et le rayonnage est à sa cote réelle — tablette de
-**470 mm utiles**, donc 470 en simple face et 940 en double face, et non les 550 / 1000
-d'un rayonnage standard. Les trois allées atteignent ainsi **1,62 m**.
+Le rayonnage est à sa cote réelle — tablette de **470 mm utiles**, donc 470 en simple
+face et 940 en double face, et non les 550 / 1000 d'un rayonnage standard.
+
+**Ce qui commande la largeur des allées, c'est le meuble le plus profond de chaque
+rive.** Tant que la rive gauche ne portait que du rayonnage, les files centrales
+étaient calées sur 470 à gauche et 786 à droite, et les trois allées faisaient 1,62 m.
+Depuis qu'un **frigo deux portes** prend place sur la rive gauche, c'est 786 des deux
+côtés : les deux files se décalent de 21 cm vers la droite pour que les trois allées
+restent égales, et elles tombent à **1,52 m** — toujours au-dessus du seuil de 1,50 m
+retenu, et très au-dessus du minimum réglementaire de 1,20 m. Le long du rayonnage,
+là où la rive gauche ne fait plus que 470 de profondeur, l'allée gauche s'élargit à
+**1,83 m**. Les cinq poteaux restent habillés malgré ce décalage : les files passent
+toujours au droit de P3 et P4.
 Et parce que la réserve se limite à la bande du fond, la surface de vente exploitée
 occupe 19,40 m sur les 25,85 m du magasin : l'avant-magasin dispose de la place de
 manœuvre exigée pour un fauteuil, et la vente atteint 155 m² — sans compter les 58 m²
@@ -339,7 +347,7 @@ coffre pas une gaine dans un meuble frigorifique.
 
 | Poste | Posé | Devis | Écart |
 |---|---|---|---|
-| Muraux h. 2200 | 13 modules + 1 départ à fond perforé | 17,12 ml | −3 ml, faute de mur où les adosser |
+| Muraux h. 2200 | 12 modules + 1 départ à fond perforé | 17,12 ml | −4 ml : pas de mur partout, et un module cède sa place au frigo de la rive gauche |
 | Présentoir presse | 1 | 1 | conforme |
 | Gondoles simple face à dos plein | 6 modules | — | poste nouveau, remplace les muraux là où il n'y a pas de mur |
 | Gondole alcools forts | 2 modules | — | poste nouveau |
@@ -349,7 +357,7 @@ coffre pas une gaine dans un meuble frigorifique.
 | Têtes de gondole h. 1500 | 4 | 4 | conforme |
 | Îlot fruits et légumes | 1 (2100 × 1600 × 1200) | 1 | ramené à 2,10 m de façade pour tenir les 1,50 m latéraux |
 | Lockers Amazon | 4,00 ml | — | selon la consigne |
-| Froid positif | **4 meubles de 2 portes** (EIS 112 HP), soit 8 portes | 10 portes en 12 modèles panachés | parc homogène, 2 portes de moins |
+| Froid positif | **5 meubles de 2 portes** (EIS 112 HP), soit 10 portes — 4 sur la rive droite, 1 sur la rive gauche | 10 portes en 12 modèles panachés | même nombre de portes, parc homogène |
 | Froid négatif | **3 meubles de 2 portes** (Multifreeze 2P), soit 6 portes | 6 portes en 2 meubles de 3 portes | même nombre de portes, meubles plus petits |
 
 Les 5 ml de muraux manquants sont remplacés par des modules simple face à dos plein,
