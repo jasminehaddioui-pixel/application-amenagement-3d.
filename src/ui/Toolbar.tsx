@@ -141,6 +141,27 @@ export default function Toolbar() {
         >
           Circulations
         </button>
+        <button
+          type="button"
+          className={`toggle-chip ${settings.itemLabels !== 'aucun' ? 'on' : ''}`}
+          title="Repères numérotés + légende, noms des modèles, ou rien"
+          onClick={() =>
+            updateSettings({
+              itemLabels:
+                settings.itemLabels === 'reperes'
+                  ? 'noms'
+                  : settings.itemLabels === 'noms'
+                    ? 'aucun'
+                    : 'reperes',
+            })
+          }
+        >
+          {settings.itemLabels === 'reperes'
+            ? 'Repères'
+            : settings.itemLabels === 'noms'
+              ? 'Noms'
+              : 'Sans repère'}
+        </button>
       </div>
 
       <div className="spacer" />

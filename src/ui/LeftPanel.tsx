@@ -527,6 +527,23 @@ function SettingsTab() {
           title="Circulations clients"
           subtitle="Mesure les passages et signale les zones trop étroites"
         />
+        <div className="field">
+          <label htmlFor="item-labels">Identification du mobilier</label>
+          <select
+            id="item-labels"
+            className="input"
+            value={settings.itemLabels}
+            onChange={(e) => up({ itemLabels: e.target.value as 'reperes' | 'noms' | 'aucun' })}
+          >
+            <option value="reperes">Repères numérotés + légende</option>
+            <option value="noms">Nom du modèle sur le meuble</option>
+            <option value="aucun">Aucun</option>
+          </select>
+          <p className="hint">
+            Les repères renvoient à une légende cotée posée sur le plan : c'est ce qui garde un
+            plan chargé lisible, et la légende suit le plan à l'impression comme dans le PDF.
+          </p>
+        </div>
         <NumberField
           label="Largeur minimale des allées"
           unit="m"

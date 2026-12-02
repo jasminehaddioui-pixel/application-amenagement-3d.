@@ -184,6 +184,16 @@ export interface ProjectSettings {
   showGrid: boolean;
   showDimensions: boolean;
   showCirculation: boolean;
+  /**
+   * Comment le mobilier est identifie sur le plan.
+   *  - 'reperes' : un numero sur chaque meuble, renvoyant a une legende cotee
+   *    posee sur le plan. C'est la nomenclature des plans d'agencement, et la
+   *    seule facon de rester lisible quand le plan est charge ;
+   *  - 'noms'    : le nom du modele ecrit sur le meuble. Lisible seulement sur
+   *    un plan peu charge ou tres zoome ;
+   *  - 'aucun'   : rien, pour ne garder que les cotes et les circulations.
+   */
+  itemLabels: 'reperes' | 'noms' | 'aucun';
   /** Largeur minimale reglementaire des allees clients (m) */
   minAisleWidth: number;
   showCeiling: boolean;
@@ -246,6 +256,7 @@ export const defaultSettings = (): ProjectSettings => ({
   showGrid: true,
   showDimensions: true,
   showCirculation: false,
+  itemLabels: 'reperes',
   minAisleWidth: 1.4,
   showCeiling: false,
   floorColor: '#d8d3cb',

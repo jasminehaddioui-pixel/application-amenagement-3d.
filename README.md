@@ -92,6 +92,7 @@ essaie, au lieu d'échouer en silence.
 | Poteaux | section rectangulaire ou circulaire |
 | Zones | polygones nommés et colorés, surface calculée |
 | Cotations | cotations manuelles + **cotation automatique de tout le plan** : longueur de chaque mur, largeur de chaque baie, section de chaque poteau, largeur et profondeur de chaque meuble. Chaque famille n'apparaît qu'au zoom où elle reste lisible, de sorte que la vue d'ensemble ne se noie pas sous les chiffres |
+| Nomenclature | **repères numérotés + légende cotée**, posée sur le plan. Les meubles identiques partagent un numéro : 66 meubles tiennent en dix-sept lignes. Trois modes au choix — repères, nom du modèle sur le meuble, ou rien |
 
 - **Grille** au pas réglable et **aimantation** (grille, extrémités et milieux de murs,
   sommets de zones, coins d'objets, projection sur l'axe d'un mur).
@@ -387,6 +388,33 @@ pose — un meuble posé à 10 cm de la façade, en plein devant la porte, lui �
 alors qu'il barre l'entrée. Les poteaux sont traités à part : un poteau
 entièrement contenu dans l'emprise d'un meuble est listé comme habillé, un
 recouvrement partiel reste une erreur.
+
+### Lisibilité d'un plan chargé
+
+Un plan d'agencement complet porte vite plus de texte que de place : soixante-six
+meubles, dix-huit zones, les cotes du gros œuvre, celles du mobilier et les largeurs
+d'allées. Trois mécanismes le gardent lisible, et ils travaillent ensemble.
+
+**Les repères.** Écrire « Gondole centrale double face h.2200 » sur un meuble d'un
+mètre, c'est une étiquette quatre fois plus large que le meuble qu'elle désigne. Le
+plan porte donc un numéro par meuble et une **légende cotée** en bas à gauche, qui le
+développe : modèle, nombre, largeur × profondeur × hauteur. Les meubles identiques
+partagent un numéro, si bien que la légende tient en dix-sept lignes pour soixante-six
+meubles. Elle est dessinée sur le plan et non dans l'interface, donc elle suit le plan
+à l'écran, à l'impression et dans le PDF exporté. Sur un écran étroit elle se resserre
+— police plus petite, colonne des cotes retirée, le plan étant déjà coté.
+
+**Les étiquettes de zone cèdent par ordre de surface.** Elles étaient écrites dans
+l'ordre du tableau et ne s'escamotaient jamais : « Vente non aménagée », « Passage de
+service » et « Allée de tête » finissaient empilées. Elles sont maintenant posées de la
+plus grande zone à la plus petite, toutes escamotables — la grande garde son nom, la
+petite cède la place — et une zone trop étroite à l'écran pour contenir son nom n'est
+pas étiquetée du tout.
+
+**Les mesures d'allée ne se répètent plus.** Une allée bordée de six modules produisait
+six fois « 1,52 m ». La même valeur n'est plus cotée qu'une fois par secteur ; le trait
+de mesure, lui, reste tracé partout. Un passage sous le seuil fait exception : son
+étiquette rouge passe avant toutes les autres et ne s'escamote jamais.
 
 ## Raccourcis clavier
 

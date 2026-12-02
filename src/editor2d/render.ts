@@ -39,6 +39,11 @@ export interface RenderOptions {
   showHandles: boolean;
   /** Rectangle de selection en cours (coordonnees monde) */
   marquee: { a: Vec2; b: Vec2 } | null;
+  /**
+   * Numero de repere par nom de modele. Rempli par `renderPlan` : les appelants
+   * n'ont pas a le construire.
+   */
+  nomenclature?: Map<string, number>;
 }
 
 interface Palette {
@@ -318,14 +323,49 @@ function drawZone(ctx: CanvasRenderingContext2D, z: Zone, o: RenderOptions, pal:
   ctx.stroke();
   ctx.setLineDash([]);
 
-  const c = worldToScreen(polygonCentroid(z.points), cam, vp);
-  const area = polygonArea(z.points);
-  label(ctx, z.name, { x: c.x, y: c.y - 8 }, pal, { size: 13, color: pal.text });
-  label(ctx, fmtM2(area), { x: c.x, y: c.y + 10 }, pal, {
-    size: 11,
-    color: pal.textMuted,
-    secondary: true,
-  });
+}
+
+/**
+ * Etiquettes des zones, posees en une passe separee.
+ *
+ * Elles etaient ecrites avec le contour de chaque zone, dans l'ordre du tableau,
+ * et sans jamais s'escamoter : sur un plan qui compte dix-huit zones, « Vente
+ * non amenagee », « Passage de service » et « Allee de tete » finissaient
+ * empilees les unes sur les autres. On les pose donc de la plus grande zone a la
+ * plus petite, toutes escamotables : la grande zone garde son nom, la petite
+ * cede la place plutot que de se superposer. Et une zone trop etroite a l'ecran
+ * pour contenir son nom n'est pas etiquetee du tout.
+ */
+function drawZoneLabels(ctx: CanvasRenderingContext2D, o: RenderOptions, pal: Palette): void {
+  const { camera: cam, viewport: vp } = o;
+  const zones = o.project.floor.zones
+    .filter((z) => z.points.length >= 3)
+    .map((z) => ({ z, area: polygonArea(z.points) }))
+    .sort((a, b) => b.area - a.area);
+
+  ctx.save();
+  for (const { z, area } of zones) {
+    const b = polygonBounds(z.points);
+    const wPx = b.width * cam.zoom;
+    const hPx = b.height * cam.zoom;
+    ctx.font = '13px "Segoe UI", system-ui, -apple-system, sans-serif';
+    if (wPx < ctx.measureText(z.name).width + 10 || hPx < 26) continue;
+    const c = worldToScreen(polygonCentroid(z.points), cam, vp);
+    if (c.x < -50 || c.y < -50 || c.x > vp.width + 50 || c.y > vp.height + 50) continue;
+    const placed = label(ctx, z.name, { x: c.x, y: c.y - 8 }, pal, {
+      size: 13,
+      color: pal.text,
+      secondary: true,
+    });
+    if (placed && hPx > 44) {
+      label(ctx, fmtM2(area), { x: c.x, y: c.y + 10 }, pal, {
+        size: 11,
+        color: pal.textMuted,
+        secondary: true,
+      });
+    }
+  }
+  ctx.restore();
 }
 
 /**
@@ -450,6 +490,104 @@ function drawColumn(ctx: CanvasRenderingContext2D, c: Column, o: RenderOptions, 
   }
 }
 
+/**
+ * NOMENCLATURE
+ *
+ * Un plan d'agencement charge — ici 66 meubles — ne peut pas porter le nom de
+ * chaque modele : « Gondole centrale double face h.2200 » fait quatre fois la
+ * largeur du meuble qu'il designe, et les etiquettes finissent par se recouvrir
+ * jusqu'a cacher le plan. La pratique du metier est le repere : un numero sur
+ * le meuble, et une legende cotee qui le developpe. Les meubles identiques
+ * partagent un numero, si bien que 66 meubles tiennent en une quinzaine de
+ * lignes.
+ *
+ * La legende est dessinee SUR le plan, pas dans l'interface : elle suit ainsi
+ * le plan a l'ecran, a l'impression et dans le PDF exporte, sans etre a
+ * reconstruire trois fois.
+ */
+export interface NomenclatureEntry {
+  n: number;
+  name: string;
+  w: number;
+  d: number;
+  h: number;
+  count: number;
+  color: string;
+}
+
+const CATEGORY_ORDER = [
+  'rayonnage',
+  'froid',
+  'caisse',
+  'promo',
+  'presentoir',
+  'reserve',
+  'divers',
+] as const;
+
+export function buildNomenclature(items: Item[]): {
+  entries: NomenclatureEntry[];
+  numberOf: Map<string, number>;
+} {
+  const byName = new Map<string, NomenclatureEntry & { category: string }>();
+  for (const it of items) {
+    const e = byName.get(it.name);
+    if (e) {
+      e.count += 1;
+      continue;
+    }
+    byName.set(it.name, {
+      n: 0,
+      name: it.name,
+      w: it.width,
+      d: it.depth,
+      h: it.height,
+      count: 1,
+      color: it.color,
+      category: it.category,
+    });
+  }
+  const rank = (c: string) => {
+    const i = (CATEGORY_ORDER as readonly string[]).indexOf(c);
+    return i === -1 ? CATEGORY_ORDER.length : i;
+  };
+  const entries = [...byName.values()].sort(
+    (a, b) => rank(a.category) - rank(b.category) || a.name.localeCompare(b.name, 'fr'),
+  );
+  const numberOf = new Map<string, number>();
+  entries.forEach((e, i) => {
+    e.n = i + 1;
+    numberOf.set(e.name, e.n);
+  });
+  return { entries, numberOf };
+}
+
+/** Pastille numerotee posee sur un meuble. */
+function badge(
+  ctx: CanvasRenderingContext2D,
+  n: number,
+  at: Vec2,
+  o: RenderOptions,
+  pal: Palette,
+): void {
+  const r = 9;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(at.x, at.y, r, 0, Math.PI * 2);
+  ctx.fillStyle = o.theme === 'print' ? '#ffffff' : 'rgba(12,16,22,0.9)';
+  ctx.fill();
+  ctx.lineWidth = 1.3;
+  ctx.strokeStyle = o.theme === 'print' ? '#111' : 'rgba(255,255,255,0.8)';
+  ctx.stroke();
+  ctx.fillStyle = pal.text;
+  ctx.font = 'bold 11px "Segoe UI", system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(n), at.x, at.y + 0.5);
+  ctx.restore();
+  labelBoxes.push([at.x - r, at.y - r, at.x + r, at.y + r]);
+}
+
 /** Symbolique 2D d'un objet du mobilier. */
 function drawItem(ctx: CanvasRenderingContext2D, it: Item, o: RenderOptions, pal: Palette): void {
   const { camera: cam, viewport: vp } = o;
@@ -486,8 +624,18 @@ function drawItem(ctx: CanvasRenderingContext2D, it: Item, o: RenderOptions, pal
   }
 
   const c = worldToScreen({ x: it.x, y: it.y }, cam, vp);
-  if (it.width * cam.zoom > 46 && it.depth * cam.zoom > 18) {
-    label(ctx, it.name, c, pal, { size: 10, color: pal.text, secondary: true });
+  const mode = o.project.settings.itemLabels ?? 'reperes';
+  if (mode === 'noms') {
+    if (it.width * cam.zoom > 46 && it.depth * cam.zoom > 18) {
+      label(ctx, it.name, c, pal, { size: 10, color: pal.text, secondary: true });
+    }
+  } else if (mode === 'reperes') {
+    // Une pastille tient dans bien moins de place qu'un nom : le seuil est
+    // celui du cercle lui-meme, pas celui d'une ligne de texte.
+    const n = o.nomenclature?.get(it.name);
+    if (n !== undefined && it.width * cam.zoom > 22 && it.depth * cam.zoom > 14) {
+      badge(ctx, n, c, o, pal);
+    }
   }
 }
 
@@ -628,6 +776,13 @@ function drawAutoDimensions(ctx: CanvasRenderingContext2D, o: RenderOptions, pal
 function drawCirculation(ctx: CanvasRenderingContext2D, o: RenderOptions, pal: Palette): void {
   const rep = o.circulation;
   if (!rep || !o.project.settings.showCirculation) return;
+  // Une allee bordee de plusieurs modules produit autant de mesures identiques :
+  // six « 1,52 m » le long de la meme allee n'apprennent rien de plus qu'un
+  // seul, et noient le plan. On ne cote donc qu'une fois la meme valeur dans un
+  // meme secteur — le trait de mesure, lui, reste trace partout.
+  const posted: Array<{ x: number; y: number; w: number }> = [];
+  const alreadyPosted = (x: number, y: number, w: number): boolean =>
+    posted.some((q) => Math.abs(q.w - w) < 0.015 && Math.hypot(q.x - x, q.y - y) < 110);
   for (const g of rep.gaps) {
     const color = g.narrow ? pal.danger : pal.ok;
     const { camera: cam, viewport: vp } = o;
@@ -655,9 +810,12 @@ function drawCirculation(ctx: CanvasRenderingContext2D, o: RenderOptions, pal: P
     }
     ctx.restore();
     const mid = { x: (sa.x + sb.x) / 2, y: (sa.y + sb.y) / 2 };
+    if (!g.narrow && alreadyPosted(mid.x, mid.y, g.width)) continue;
     // Un passage trop étroit est un avertissement : son étiquette passe avant
     // toutes les autres et ne s'escamote jamais.
-    label(ctx, fmtM(g.width), mid, pal, { size: 11, color, secondary: !g.narrow });
+    if (label(ctx, fmtM(g.width), mid, pal, { size: 11, color, secondary: !g.narrow })) {
+      posted.push({ x: mid.x, y: mid.y, w: g.width });
+    }
   }
 }
 
@@ -832,16 +990,172 @@ function drawScaleBar(ctx: CanvasRenderingContext2D, o: RenderOptions, pal: Pale
   ctx.restore();
 }
 
+/**
+ * Legende de la nomenclature, posee en bas a gauche au-dessus de l'echelle.
+ *
+ * Elle est calculee d'abord et peinte en dernier. Calculee d'abord parce que son
+ * emprise doit entrer dans le registre des etiquettes, sans quoi les cotes
+ * viennent s'ecrire dessous ; peinte en dernier parce qu'elle est opaque et
+ * qu'autrement le plan lui passerait par-dessus.
+ *
+ * Sur un ecran etroit, elle se resserre : police plus petite, interligne plus
+ * serre, et la colonne des cotes disparait — le plan est deja cote, et une
+ * legende n'a pas a manger la moitie de l'ecran d'un telephone.
+ */
+interface LegendLayout {
+  x: number;
+  y: number;
+  boxW: number;
+  boxH: number;
+  rows: Array<{ e: NomenclatureEntry; name: string; dim: string }>;
+  nameW: number;
+  size: number;
+  lineH: number;
+  padding: number;
+  swatch: number;
+  numW: number;
+  headerH: number;
+  perCol: number;
+  colW: number;
+  total: number;
+  withDim: boolean;
+}
+
+function layoutLegend(
+  ctx: CanvasRenderingContext2D,
+  o: RenderOptions,
+  entries: NomenclatureEntry[],
+): LegendLayout | null {
+  if (!entries.length) return null;
+  const { viewport: vp } = o;
+  const narrow = vp.width < 560;
+  const withDim = !narrow;
+  const size = narrow ? 9 : 10.5;
+  const lineH = narrow ? 11.5 : 14.5;
+  const padding = narrow ? 7 : 9;
+  const swatch = narrow ? 7 : 9;
+  const numW = narrow ? 16 : 19;
+  const maxNameW = narrow ? 135 : 250;
+  const font = `${size}px "Segoe UI", system-ui, -apple-system, sans-serif`;
+
+  ctx.save();
+  ctx.font = font;
+  const cut = (t: string): string => {
+    if (ctx.measureText(t).width <= maxNameW) return t;
+    let r = t;
+    while (r.length > 4 && ctx.measureText(r + '\u2026').width > maxNameW) r = r.slice(0, -1);
+    return r + '\u2026';
+  };
+  // Dans une nomenclature les trois cotes se lisent en colonne : elles sont donc
+  // toutes en metres, meme sous le metre, pour que les chiffres s'alignent.
+  // `fmtM` bascule en centimetres et casserait la lecture.
+  const m = (v: number) => v.toFixed(2).replace('.', ',');
+  const rows = entries.map((e) => ({
+    e,
+    name: cut(e.count > 1 ? `${e.count} \u00d7 ${e.name}` : e.name),
+    dim: `${m(e.w)} \u00d7 ${m(e.d)} \u00d7 ${m(e.h)} m`,
+  }));
+  const nameW = Math.max(...rows.map((r) => ctx.measureText(r.name).width));
+  const dimW = withDim ? Math.max(...rows.map((r) => ctx.measureText(r.dim).width)) : 0;
+  ctx.restore();
+
+  const colW = numW + swatch + 6 + nameW + (withDim ? 12 + dimW : 0);
+  const headerH = size + 10;
+  const bottom = vp.height - 44;
+  const avail = Math.max(60, bottom - 56) - headerH - padding * 2;
+  let cols = 1;
+  if (rows.length * lineH > avail && !narrow && colW * 2 + 14 < vp.width * 0.8) cols = 2;
+  const perCol = Math.ceil(rows.length / cols);
+  const boxW = colW * cols + (cols - 1) * 14 + padding * 2;
+  const boxH = headerH + perCol * lineH + padding * 2;
+  return {
+    x: 18,
+    y: bottom - boxH,
+    boxW,
+    boxH,
+    rows,
+    nameW,
+    size,
+    lineH,
+    padding,
+    swatch,
+    numW,
+    headerH,
+    perCol,
+    colW,
+    total: entries.reduce((n, e) => n + e.count, 0),
+    withDim,
+  };
+}
+
+function paintLegend(
+  ctx: CanvasRenderingContext2D,
+  o: RenderOptions,
+  pal: Palette,
+  L: LegendLayout,
+): void {
+  const font = `${L.size}px "Segoe UI", system-ui, -apple-system, sans-serif`;
+  ctx.save();
+  ctx.fillStyle = o.theme === 'print' ? 'rgba(255,255,255,0.96)' : 'rgba(10,13,18,0.94)';
+  ctx.strokeStyle = o.theme === 'print' ? '#333' : 'rgba(255,255,255,0.3)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.rect(L.x, L.y, L.boxW, L.boxH);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = pal.text;
+  ctx.font = `bold ${L.size + 0.5}px "Segoe UI", system-ui, -apple-system, sans-serif`;
+  ctx.fillText(
+    `Nomenclature \u2014 ${L.total} meubles`,
+    L.x + L.padding,
+    L.y + L.padding + L.size / 2 + 1,
+  );
+
+  L.rows.forEach((r, i) => {
+    const col = Math.floor(i / L.perCol);
+    const row = i % L.perCol;
+    const cx = L.x + L.padding + col * (L.colW + 14);
+    const cy = L.y + L.padding + L.headerH + row * L.lineH + L.lineH / 2;
+    ctx.font = `bold ${L.size}px "Segoe UI", system-ui, -apple-system, sans-serif`;
+    ctx.fillStyle = pal.text;
+    ctx.fillText(String(r.e.n), cx, cy);
+    ctx.fillStyle = r.e.color;
+    ctx.fillRect(cx + L.numW, cy - L.swatch / 2, L.swatch, L.swatch);
+    ctx.strokeStyle = o.theme === 'print' ? '#555' : 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 0.8;
+    ctx.strokeRect(cx + L.numW, cy - L.swatch / 2, L.swatch, L.swatch);
+    ctx.font = font;
+    ctx.fillStyle = pal.text;
+    ctx.fillText(r.name, cx + L.numW + L.swatch + 6, cy);
+    if (L.withDim) {
+      ctx.fillStyle = pal.textMuted;
+      ctx.fillText(r.dim, cx + L.numW + L.swatch + 6 + L.nameW + 12, cy);
+    }
+  });
+  ctx.restore();
+}
+
 // ------------------------------------------------------------------ entree
 
-export function renderPlan(ctx: CanvasRenderingContext2D, o: RenderOptions): void {
-  const pal = o.theme === 'print' ? PRINT : SCREEN;
-  const { viewport: vp, project } = o;
+export function renderPlan(ctx: CanvasRenderingContext2D, options: RenderOptions): void {
+  const pal = options.theme === 'print' ? PRINT : SCREEN;
+  const { viewport: vp, project } = options;
+  const mode = project.settings.itemLabels ?? 'reperes';
+  const { entries, numberOf } = buildNomenclature(project.floor.items);
+  const o: RenderOptions = { ...options, nomenclature: numberOf };
 
   ctx.save();
   ctx.fillStyle = pal.bg;
   ctx.fillRect(0, 0, vp.width, vp.height);
   resetLabels();
+
+  // La legende est MESUREE avant le plan, pour que son emprise entre dans le
+  // registre des etiquettes, et PEINTE apres, parce qu'elle est opaque.
+  const legend = mode === 'reperes' ? layoutLegend(ctx, o, entries) : null;
+  if (legend) labelBoxes.push([legend.x, legend.y, legend.x + legend.boxW, legend.y + legend.boxH]);
 
   drawGrid(ctx, o, pal);
   drawBackground(ctx, o);
@@ -851,6 +1165,7 @@ export function renderPlan(ctx: CanvasRenderingContext2D, o: RenderOptions): voi
   project.floor.walls.forEach((w) => drawWall(ctx, w, o, pal));
   project.floor.columns.forEach((c) => drawColumn(ctx, c, o, pal));
   project.floor.items.forEach((i) => drawItem(ctx, i, o, pal));
+  drawZoneLabels(ctx, o, pal);
 
   drawAutoDimensions(ctx, o, pal);
   project.floor.dimensions.forEach((d) =>
@@ -862,6 +1177,7 @@ export function renderPlan(ctx: CanvasRenderingContext2D, o: RenderOptions): voi
   drawMarquee(ctx, o, pal);
   drawSelectionHandles(ctx, o, pal);
   drawScaleBar(ctx, o, pal);
+  if (legend) paintLegend(ctx, o, pal, legend);
 
   ctx.restore();
 }
