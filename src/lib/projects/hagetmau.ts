@@ -420,7 +420,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 26;
+export const HAGETMAU_REVISION = 27;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -636,8 +636,13 @@ export function buildHagetmauProject(): Project {
   // Joue droite : double face, car son autre côté borde la ligne de séparation.
   const alcoveRight = SHOP_L + 4 * MODULE; // 12,40 — aplomb du bout des lockers
   runY(items, GONDOLE_H, alcoveRight, 'left', alcoveTop, 3);
-  // La ligne reprend à l'est de la joue droite et file jusqu'au mur.
-  runX(items, GONDOLE_H, DIVIDER_Y + DOUBLE_D, 'bottom', alcoveRight + DOUBLE_D, 3);
+  // La ligne reprend à l'est de la joue droite et file jusqu'au mur. Elle est
+  // calée sur le MUR et non sur la joue : les 6 cm de battement tombent ainsi à
+  // l'intérieur, contre la joue, au lieu de laisser un créneau ouvert dans
+  // l'angle du magasin. L'angle se ferme avec le premier mural de la rive
+  // droite, qui démarre au nu de la ligne : les deux travées se rejoignent à
+  // angle droit, sans jour.
+  runX(items, GONDOLE_H, DIVIDER_Y + DOUBLE_D, 'bottom', XR - 3 * MODULE, 3);
   zones.push(
     zone(
       'circulation',
@@ -657,7 +662,7 @@ export function buildHagetmauProject(): Project {
   // haut de la rive, le point le plus éloigné de la gaine, repasse en
   // rayonnage. Les 87 cm laissés devant la gaine en gardent l'accès libre.
   const gaineTop = fromFront(10.0) - 0.55; // 15,50
-  let y = runY(items, MURAL, XR, 'right', SALES_TOP + 0.1, 1);
+  let y = runY(items, MURAL, XR, 'right', SALES_TOP, 1); // au nu de la séparation : l'angle est fait
   const surgTop = y + 0.1;
   y = runY(items, MULTIFREEZE_2P, XR, 'right', surgTop, 3); // 6 portes négatives
   zones.push(zone('surgeles', XR - 0.9, surgTop, 0.9, y - surgTop));
