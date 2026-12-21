@@ -420,7 +420,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 25;
+export const HAGETMAU_REVISION = 26;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -611,36 +611,59 @@ export function buildHagetmauProject(): Project {
   // Le local n'a aucun refend entre l'arrière et la vente. La limite est faite
   // de gondoles double face posées en travers.
   //
-  // Elle est maintenant CONTINUE d'un mur à l'autre : huit modules de 1,00 m
-  // sur les 8,00 m dans œuvre du magasin, sans passage ni jour. Le client ne
-  // traverse plus, et surtout il ne voit plus la surface de vente non aménagée
-  // qui s'étend derrière — c'était le point : un fond de magasin vide se lit
-  // comme un magasin inachevé.
+  // Elle CONTOURNE LES LOCKERS plutôt que de passer devant. Fermer tout droit
+  // réglait bien la vue mais enfermait les lockers derrière la ligne : plus
+  // personne n'y accédait. La ligne dessine donc un U —
   //
-  // Un retour de deux modules la relie aux lockers, perpendiculairement : la
-  // séparation « suit » ainsi jusqu'au fond, et les lockers se trouvent dans
-  // une alcôve fermée sur trois côtés au lieu de flotter dans le volume libre.
+  //   · deux retours perpendiculaires remontent de la ligne jusqu'aux lockers
+  //     et forment les deux joues d'une alcôve de 3,53 m de large ;
+  //   · les lockers ferment le fond de l'alcôve, adossés au mur de la réserve ;
+  //   · la ligne proprement dite ne reprend qu'à l'est du retour droit, et file
+  //     jusqu'au mur.
+  //
+  // Le client entre dans l'alcôve depuis la vente, atteint les lockers, et ne
+  // voit à aucun moment la surface de vente non aménagée : les deux joues la
+  // masquent à gauche comme à droite, la ligne la masque à l'est.
+  //
   // 4,00 ml de lockers Amazon, poussés tout au fond, adossés au mur de la
   // réserve.
   runX(items, LOCKER, BAND_FACE, 'top', SHOP_L, 4);
-  const lockerFace = BAND_FACE + LOCKER.d;
-  runX(items, GONDOLE_H, DIVIDER_Y + DOUBLE_D, 'bottom', SHOP_L, 8);
-  // Le retour, de la ligne jusqu'aux lockers.
-  const retourX = SHOP_L + 4 * MODULE;
-  runY(items, GONDOLE_H, retourX, 'left', lockerFace + 0.24, 2);
+  const lockerFace = BAND_FACE + LOCKER.d; // 3,45 — nu avant des lockers
+  const alcoveTop = lockerFace + 0.18; // jeu de pose devant les lockers
+  // Joue gauche : simple face à dos plein, le dos tourné au volume libre de
+  // l'aile. Elle prolonge vers le fond la ligne de la rive gauche.
+  runY(items, GONDOLE_SF, SHOP_L, 'left', alcoveTop, 3);
+  // Joue droite : double face, car son autre côté borde la ligne de séparation.
+  const alcoveRight = SHOP_L + 4 * MODULE; // 12,40 — aplomb du bout des lockers
+  runY(items, GONDOLE_H, alcoveRight, 'left', alcoveTop, 3);
+  // La ligne reprend à l'est de la joue droite et file jusqu'au mur.
+  runX(items, GONDOLE_H, DIVIDER_Y + DOUBLE_D, 'bottom', alcoveRight + DOUBLE_D, 3);
+  zones.push(
+    zone(
+      'circulation',
+      SHOP_L + MURAL_D,
+      BAND_FACE,
+      alcoveRight - SHOP_L - MURAL_D,
+      SALES_TOP - BAND_FACE,
+      'Accès lockers',
+    ),
+  );
 
   // --- mur droit : tout le froid y est regroupé. Trois meubles négatifs de deux
   // portes, puis quatre positifs de deux portes, coupés par la gaine technique.
-  const surgTop = SALES_TOP + 0.1;
-  let y = runY(items, MULTIFREEZE_2P, XR, 'right', surgTop, 3); // 6 portes négatives
-  zones.push(zone('surgeles', XR - 0.9, surgTop, 0.9, y - surgTop));
+  // Le froid est regroupé CONTRE LA GAINE TECHNIQUE, là où arrivent les
+  // alimentations : moins de courant et moins de condensats à tirer, et les
+  // deux groupes de frais ne sont plus séparés que par la gaine elle-même. Le
+  // haut de la rive, le point le plus éloigné de la gaine, repasse en
+  // rayonnage. Les 87 cm laissés devant la gaine en gardent l'accès libre.
   const gaineTop = fromFront(10.0) - 0.55; // 15,50
+  let y = runY(items, MURAL, XR, 'right', SALES_TOP + 0.1, 1);
+  const surgTop = y + 0.1;
+  y = runY(items, MULTIFREEZE_2P, XR, 'right', surgTop, 3); // 6 portes négatives
+  zones.push(zone('surgeles', XR - 0.9, surgTop, 0.9, y - surgTop));
   const frais1 = y + 0.1;
   y = runY(items, EIS_112, XR, 'right', frais1, 2);
   zones.push(zone('frais', XR - 0.9, frais1, 0.9, y - frais1));
-  // Le recul dégage 1,97 m de mur avant la gaine : un mural s'y loge, et les
-  // 87 cm restants laissent l'accès à la gaine technique.
-  runY(items, MURAL, XR, 'right', y + 0.1, 1);
   const frais2 = gaineTop + 1.1 + 0.1; // reprise après la gaine
   y = runY(items, EIS_112, XR, 'right', frais2, 2);
   zones.push(zone('frais', XR - 0.9, frais2, 0.9, y - frais2, 'Frais (suite)'));

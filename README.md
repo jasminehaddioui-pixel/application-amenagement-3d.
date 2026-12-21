@@ -258,8 +258,7 @@ la ligne visible à cet endroit sur le relevé est une ligne de cote, pas un mur
 | **Bureau 1** et **Bureau 2**, dans l'aile gauche | 15,9 et 16,4 m², les seuls autres locaux cloisonnés, conservés tels quels. Le bloc est **fermé sur ses quatre côtés** : sans son mur du bas, le Bureau 2 ouvrait sur le fond de l'aile |
 | **Fond de l'aile**, sous le Bureau 2 | 22,0 m² **sans accès** : une fois le bloc bureaux fermé, cette bande n'est desservie ni par une porte ni par un passage. Elle est hachurée sur le plan et ne compte dans aucune surface exploitée |
 | Reste du volume, hors vente implantée | **de la surface de vente non aménagée**, 68 m². Ce n'est pas de la réserve : c'est du volume disponible, comptabilisé à part de la surface exploitée |
-| Fond de la vente | la ligne de séparation est **continue d'un mur à l'autre** : huit modules de gondole double face sur les 8,00 m dans œuvre, sans passage ni jour. Le client ne traverse plus et surtout ne voit plus la vente non aménagée qui s'étend derrière — un fond de magasin vide se lit comme un magasin inachevé. C'est le mobilier qui ferme la vente, il n'y a pas de cloison |
-| Retour vers les lockers | deux modules perpendiculaires relient la ligne aux lockers : la séparation suit jusqu'au fond, et les lockers sont dans une alcôve fermée sur trois côtés au lieu de flotter dans le volume libre |
+| Fond de la vente | la ligne de séparation **contourne les lockers** en U : deux joues perpendiculaires remontent jusqu'au mur de la réserve et forment une alcôve de 3,53 m de large, les lockers en ferment le fond, et la ligne reprend à l'est de la joue droite jusqu'au mur. Le client entre dans l'alcôve depuis l'allée de tête, atteint les lockers, et ne voit à aucun moment la vente non aménagée : les joues la masquent à gauche comme à droite, la ligne la masque à l'est. C'est le mobilier qui ferme la vente, il n'y a pas de cloison |
 | Lockers Amazon | **4,00 ml poussés tout au fond**, adossés au mur de la réserve, hors de la vente implantée. Ils libèrent leurs 4,00 m sur la ligne de séparation, qui rend 8 ml de façade là où les lockers n'en offraient aucune |
 | Surface de vente exploitée | 19,40 × 8,00 m, deux files de gondoles, froid en périphérie droite, muraux en périphérie gauche |
 | Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 7 modules simple face à dos plein là où il n'y a pas de mur — la ligne descend jusqu'au départ du mur de flanc, à 14,20 m, de sorte qu'elle longe toute la limite du bloc bureaux puis tout le fond d'aile sans accès — puis **un frigo deux portes**, 6 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
@@ -323,6 +322,12 @@ chaque côté — l'îlot occupe toute la place disponible, le maximum théoriqu
 
 Le rayonnage est à sa cote réelle — tablette de **470 mm utiles**, donc 470 en simple
 face et 940 en double face, et non les 550 / 1000 d'un rayonnage standard.
+
+**Le froid est regroupé contre la gaine technique.** Les alimentations y arrivent :
+moins de courant et moins de condensats à tirer, et les deux groupes de frais ne sont
+plus séparés que par la gaine elle-même. Le haut de la rive droite, le point le plus
+éloigné de la gaine, est repassé en rayonnage, et 87 cm restent libres devant la gaine
+pour y accéder.
 
 **Ce qui commande la largeur des allées, c'est le meuble le plus profond de chaque
 rive.** Tant que la rive gauche ne portait que du rayonnage, les files centrales
@@ -427,8 +432,8 @@ tablette.
 
 | | Implantation | Devis TILT BC263411 | Écart |
 |---|---|---|---|
-| Façade de rayonnage au sol | 75,2 ml | 56,7 ml (56 plinthes de 1000 + 1 de 660) | **−18,6 ml** |
-| Tablettes | 477 ml | 344 ml (328 de 1000, 6 de 660, 12 pour l'îlot) | **−133 ml** |
+| Façade de rayonnage au sol | 70,2 ml | 56,7 ml (56 plinthes de 1000 + 1 de 660) | **−13,6 ml** |
+| Tablettes | 442 ml | 344 ml (328 de 1000, 6 de 660, 12 pour l'îlot) | **−98 ml** |
 
 Le devis était taillé pour l'implantation d'origine : avec les lockers encore sur la
 ligne de séparation et un passage de service ouvert, il fallait 58,3 ml de façade et
@@ -437,10 +442,9 @@ il en livrait 56,7 — ça passait. Trois décisions l'ont creusé :
 | Décision | Façade ajoutée |
 |---|---|
 | Lockers poussés au fond, leurs 4,00 m repris en gondole | +8,0 ml |
-| Passage de service fermé, ligne continue sur 8,00 m | +5,0 ml |
-| Retour de la ligne jusqu'aux lockers | +4,0 ml |
+| Séparation en U autour des lockers (joues + ligne) | +3,9 ml |
 
-**Il manque donc environ dix-neuf modules de 1 m**, soit cent trente tablettes. Le
+**Il manque donc environ quatorze modules de 1 m**, soit une centaine de tablettes. Le
 devis DE264031 V4 ne change rien à ce compte : il est ligne pour ligne identique au
 bon de commande BC263411, même total de 12 678,35 € HT.
 
