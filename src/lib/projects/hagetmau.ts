@@ -420,7 +420,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 23;
+export const HAGETMAU_REVISION = 24;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -650,16 +650,19 @@ export function buildHagetmauProject(): Project {
   // Le mur de flanc ne commence qu'au droit du mur biais ; au-dessus, la ligne
   // est faite de modules simple face à dos plein, autoportants, qui ferment la
   // vente côté volume libre. Elle coiffe au passage les poteaux P2 et P1.
-  // Le départ suit le recul : six modules au lieu de cinq, calés pour coiffer
-  // les poteaux P2 (module 4) et P1 (module 6).
-  let yl = runY(items, GONDOLE_SF, SHOP_L, 'left', 6.9, 6);
+  // Sept modules à dos plein, calés pour coiffer les poteaux P2 (module 4) et
+  // P1 (module 6). La ligne est prolongée jusqu'au départ du mur de flanc, à
+  // 14,20 m : elle longe ainsi toute la limite du bloc bureaux puis tout le
+  // fond d'aile sans accès, et ferme la vente sur ce côté d'un bout à l'autre.
+  // Au-delà, le mur existe et le rayonnage s'y adosse.
+  let yl = runY(items, GONDOLE_SF, SHOP_L, 'left', 6.9, 7);
   // Un frigo deux portes sur la rive gauche, au droit du premier groupe de
   // frais de la rive droite : les deux faces froides se regardent, le client
   // fait son frais sans traverser le magasin. C'est lui qui commande désormais
   // la largeur de l'allée gauche.
   yl = runY(items, EIS_112, SHOP_L, 'left', yl + 0.1, 1);
   zones.push(zone('frais', SHOP_L, yl - EIS_112.w, 0.9, EIS_112.w, 'Frais rive gauche'));
-  yl = runY(items, MURAL, SHOP_L, 'left', yl + 0.1, 7);
+  yl = runY(items, MURAL, SHOP_L, 'left', yl + 0.1, 6);
   yl = runY(items, MURAL_PERF, SHOP_L, 'left', yl + 0.1, 1); // pâtisserie
   // Les alcools forts terminent la rive, juste derrière la caisse : sous
   // surveillance directe de l'hôte de caisse.

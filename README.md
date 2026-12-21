@@ -261,7 +261,7 @@ la ligne visible à cet endroit sur le relevé est une ligne de cote, pas un mur
 | Fond de la vente | la ligne de séparation est entièrement en **gondole double face** : quatre modules côté gauche, un passage de service de 1,97 m, puis une tête et un module adossés au mur droit. C'est le mobilier qui ferme la vente, il n'y a pas de cloison |
 | Lockers Amazon | **4,00 ml poussés tout au fond**, adossés au mur de la réserve, hors de la vente implantée. Ils libèrent leurs 4,00 m sur la ligne de séparation, qui rend 8 ml de façade là où les lockers n'en offraient aucune |
 | Surface de vente exploitée | 19,40 × 8,00 m, deux files de gondoles, froid en périphérie droite, muraux en périphérie gauche |
-| Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 6 modules simple face à dos plein là où il n'y a pas de mur, **un frigo deux portes**, puis 7 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
+| Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 7 modules simple face à dos plein là où il n'y a pas de mur — la ligne descend jusqu'au départ du mur de flanc, à 14,20 m, de sorte qu'elle longe toute la limite du bloc bureaux puis tout le fond d'aile sans accès — puis **un frigo deux portes**, 6 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
 | Poste de caisse | monté **en comptoir** : la caisse est parallèle à la travée d'alcools forts et décalée de 90 cm devant elle. L'hôte de caisse travaille dans cet intervalle, dos aux bouteilles ; le client ne peut les atteindre qu'en passant derrière le comptoir. Les 90 cm sont un dégagement de service, pas une allée : le contrôle de circulation les écarte |
 | Avant-magasin | **îlot fruits et légumes au centre**, 2100 × 1600 × 1200, ses 2,10 m de façade présentés au client, centré entre le comptoir et la rive droite et **dégagé de 1,50 m sur ses quatre côtés**. Le comptoir occupe toute la largeur de gauche, la presse le mur droit, où elle habille le poteau P5. Paniers et chariots se rangent contre la vitrine, à droite |
 | Façade sur rue | devanture vitrée : vitrine fixe, porte vitrée automatique à deux vantaux, vitrine fixe — d'après le BAT Agelia « Panier Sympa de Hagetmau, mise en situation V2 » |
@@ -350,9 +350,9 @@ coffre pas une gaine dans un meuble frigorifique.
 
 | Poste | Posé | Devis | Écart |
 |---|---|---|---|
-| Muraux h. 2200 | 12 modules + 1 départ à fond perforé | 17,12 ml | −4 ml : pas de mur partout, et un module cède sa place au frigo de la rive gauche |
+| Muraux h. 2200 | 11 modules + 1 départ à fond perforé | 17,12 ml | −5 ml : il n'y a de mur où s'adosser qu'à partir de 14,20 m sur la rive gauche, et un module cède sa place au frigo |
 | Présentoir presse | 1 | 1 | conforme |
-| Gondoles simple face à dos plein | 6 modules | — | poste nouveau, remplace les muraux là où il n'y a pas de mur |
+| Gondoles simple face à dos plein | 7 modules | — | poste nouveau, remplace les muraux là où il n'y a pas de mur : la ligne ferme la vente le long des bureaux et du fond d'aile |
 | Gondole alcools forts | 2 modules | — | poste nouveau |
 | Modules centraux h. 2200 | 9 (8 en files + 1 au fond) | 8 | +1 |
 | Têtes de gondole h. 2200 | 5 | 4 | +1 |
