@@ -420,7 +420,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 22;
+export const HAGETMAU_REVISION = 23;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -494,6 +494,9 @@ export function buildHagetmauProject(): Project {
   walls.push(offRight);
   const offMid = wall({ x: XL - h, y: OFF_MID }, { x: OFF_R, y: OFF_MID }, 'partition', PART);
   walls.push(offMid);
+  // Le bloc bureaux est ferme en bas : un local se ferme sur ses quatre cotes,
+  // et sans ce mur le Bureau 2 ouvrait sur le fond de l'aile.
+  walls.push(wall({ x: XL - h, y: OFF_BOTTOM }, { x: OFF_R, y: OFF_BOTTOM }, 'wall', WALL));
   openings.push(door(offRight.id, 1.6, 0.9)); // Bureau 1
   openings.push(door(offRight.id, 4.7, 0.9)); // Bureau 2
 
@@ -523,7 +526,32 @@ export function buildHagetmauProject(): Project {
   // n'est donc pas comptée dans les mètres carrés de vente.
   zones.push(zone('autre', XL, BAND_FACE, XR - XL, OFF_TOP - h - BAND_FACE, 'Vente non aménagée'));
   zones.push(zone('autre', OFF_R + h, OFF_TOP - h, XR - OFF_R - h, SALES_TOP - OFF_TOP + h, 'Vente non aménagée'));
-  zones.push(zone('autre', OFF_R + h, SALES_TOP, SHOP_L - OFF_R - h, WING_END - SALES_TOP, 'Vente non aménagée'));
+  // Le couloir qui longe les bureaux dessert leurs deux portes et s'arrete au
+  // mur du bas : au-dela, on n'entre plus.
+  zones.push(
+    zone('autre', OFF_R + h, SALES_TOP, SHOP_L - OFF_R - h, OFF_BOTTOM - SALES_TOP, 'Vente non aménagée'),
+  );
+
+  // --- le fond de l'aile : ferme, sans acces
+  // Une fois le Bureau 2 ferme en bas, la bande qui va de son mur jusqu'au mur
+  // biais n'est plus desservie : ni porte, ni passage. Elle est hachuree, comme
+  // tout volume ou l'on n'entre pas, et ne compte dans aucune surface
+  // exploitee. Son bord bas suit le nu interieur du mur biais.
+  const biaisY = (x: number) => 15.2 - ((x - (XL - h)) * 1.0) / 8.2 - h * (8.26 / 8.2);
+  zones.push({
+    id: uid('z'),
+    kind: 'zone',
+    name: 'Fond de l’aile — sans accès',
+    category: 'inaccessible',
+    points: [
+      { x: XL, y: OFF_BOTTOM + h },
+      { x: SHOP_L - WALL, y: OFF_BOTTOM + h },
+      { x: SHOP_L - WALL, y: biaisY(SHOP_L - WALL) },
+      { x: XL, y: biaisY(XL) },
+    ],
+    color: ZONE_PRESET_BY_CATEGORY.inaccessible.color,
+    opacity: 0.2,
+  });
 
   // ------------------------------------------------- poteaux relevés au plan
   const col = (x: number, y: number, w: number, d: number, name: string) => ({
@@ -584,8 +612,13 @@ export function buildHagetmauProject(): Project {
   // par une travée double face posée en travers, adossée au mur droit, qui
   // masque la réserve. Elle laisse à gauche un passage de service de 1,94 m.
   const dividerAxis = DIVIDER_Y + DOUBLE_D / 2;
-  // 4,00 ml de lockers Amazon en fond de vente, côté gauche.
-  const lockerEnd = runX(items, LOCKER, DIVIDER_Y + DOUBLE_D, 'bottom', SHOP_L, 4);
+  // 4,00 ml de lockers Amazon, pousses tout au fond : ils sont adosses au mur
+  // de la reserve, hors de la vente implantee. Ils ne prennent plus de place
+  // sur la ligne de separation, qui passe entierement en gondole.
+  runX(items, LOCKER, BAND_FACE, 'top', SHOP_L, 4);
+  // La ligne de separation reprend les 4,00 m liberes en gondole double face :
+  // 8 ml de facade la ou les lockers n'en offraient aucun.
+  const lockerEnd = runX(items, GONDOLE_H, DIVIDER_Y + DOUBLE_D, 'bottom', SHOP_L, 4);
   // Puis la file de gondoles, adossée au mur droit.
   const dividerStart = XR - (TG_LEN + MODULE);
   items.push(put(TG_H, dividerStart + TG_LEN / 2, dividerAxis, 0));

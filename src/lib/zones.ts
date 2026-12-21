@@ -124,6 +124,14 @@ export const ZONE_PRESETS: ZonePreset[] = [
     description: 'Produits menagers et entretien.',
   },
   {
+    category: 'inaccessible',
+    label: 'Sans accès',
+    color: '#9e9e9e',
+    width: 4,
+    depth: 3,
+    description: "Volume ferme ou sans acces : hachure sur le plan, hors surface exploitee.",
+  },
+  {
     category: 'autre',
     label: 'Zone libre',
     color: '#78909c',

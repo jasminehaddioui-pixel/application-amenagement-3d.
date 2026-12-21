@@ -90,7 +90,7 @@ essaie, au lieu d'échouer en silence.
 | Fenêtres | percées dans un mur, largeur / hauteur / allège — sert aussi de vitrine |
 | Portes vitrées automatiques | devanture de magasin : deux vantaux coulissants qui s'effacent latéralement, rail au-dessus, passage libre sur toute la largeur de la baie |
 | Poteaux | section rectangulaire ou circulaire |
-| Zones | polygones nommés et colorés, surface calculée |
+| Zones | polygones nommés et colorés, surface calculée. La catégorie **« Sans accès »** se dessine en hachures : c'est la convention du plan d'agencement pour un volume fermé où l'on n'entre pas, et il ne compte dans aucune surface exploitée |
 | Cotations | cotations manuelles + **cotation automatique de tout le plan** : longueur de chaque mur, largeur de chaque baie, section de chaque poteau, largeur et profondeur de chaque meuble. Chaque famille n'apparaît qu'au zoom où elle reste lisible, de sorte que la vue d'ensemble ne se noie pas sous les chiffres |
 | Nomenclature | **repères numérotés + légende cotée**, posée sur le plan. Les meubles identiques partagent un numéro : 66 meubles tiennent en dix-sept lignes. Trois modes au choix — repères, nom du modèle sur le meuble, ou rien |
 
@@ -255,9 +255,11 @@ la ligne visible à cet endroit sur le relevé est une ligne de cote, pas un mur
 | | |
 |---|---|
 | **Réserve**, bande du fond, 2,45 m de profondeur sur toute la largeur | 39,7 m², c'est le seul local de stockage : c'est là que sont les groupes. Cinq racks lourds adossés au mur du fond, allée de service de 1,35 m devant |
-| **Bureau 1** et **Bureau 2**, dans l'aile gauche | 15,9 et 16,4 m², les seuls autres locaux cloisonnés, conservés tels quels |
+| **Bureau 1** et **Bureau 2**, dans l'aile gauche | 15,9 et 16,4 m², les seuls autres locaux cloisonnés, conservés tels quels. Le bloc est **fermé sur ses quatre côtés** : sans son mur du bas, le Bureau 2 ouvrait sur le fond de l'aile |
+| **Fond de l'aile**, sous le Bureau 2 | 22,0 m² **sans accès** : une fois le bloc bureaux fermé, cette bande n'est desservie ni par une porte ni par un passage. Elle est hachurée sur le plan et ne compte dans aucune surface exploitée |
 | Reste du volume, hors vente implantée | **de la surface de vente non aménagée**, 68 m². Ce n'est pas de la réserve : c'est du volume disponible, comptabilisé à part de la surface exploitée |
-| Fond de la vente | **4,00 ml de lockers Amazon** côté gauche, un passage de service de 1,97 m, puis une gondole double face adossée au mur droit : c'est le mobilier qui ferme la vente, il n'y a pas de cloison |
+| Fond de la vente | la ligne de séparation est entièrement en **gondole double face** : quatre modules côté gauche, un passage de service de 1,97 m, puis une tête et un module adossés au mur droit. C'est le mobilier qui ferme la vente, il n'y a pas de cloison |
+| Lockers Amazon | **4,00 ml poussés tout au fond**, adossés au mur de la réserve, hors de la vente implantée. Ils libèrent leurs 4,00 m sur la ligne de séparation, qui rend 8 ml de façade là où les lockers n'en offraient aucune |
 | Surface de vente exploitée | 19,40 × 8,00 m, deux files de gondoles, froid en périphérie droite, muraux en périphérie gauche |
 | Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 6 modules simple face à dos plein là où il n'y a pas de mur, **un frigo deux portes**, puis 7 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
 | Poste de caisse | monté **en comptoir** : la caisse est parallèle à la travée d'alcools forts et décalée de 90 cm devant elle. L'hôte de caisse travaille dans cet intervalle, dos aux bouteilles ; le client ne peut les atteindre qu'en passant derrière le comptoir. Les 90 cm sont un dégagement de service, pas une allée : le contrôle de circulation les écarte |
@@ -357,7 +359,7 @@ coffre pas une gaine dans un meuble frigorifique.
 | Modules h. 1500 | 5 (2 en file A, 3 en file B) | 5 | conforme |
 | Têtes de gondole h. 1500 | 4 | 4 | conforme |
 | Îlot fruits et légumes | 1 (2100 × 1600 × 1200) | 1 | ramené à 2,10 m de façade pour tenir les 1,50 m latéraux |
-| Lockers Amazon | 4,00 ml | — | selon la consigne |
+| Lockers Amazon | 4,00 ml, au fond | — | selon la consigne |
 | Froid positif | **5 meubles de 2 portes** (EIS 112 HP), soit 10 portes — 4 sur la rive droite, 1 sur la rive gauche | 10 portes en 12 modèles panachés | même nombre de portes, parc homogène |
 | Froid négatif | **3 meubles de 2 portes** (Multifreeze 2P), soit 6 portes | 6 portes en 2 meubles de 3 portes | même nombre de portes, meubles plus petits |
 
@@ -415,6 +417,28 @@ pas étiquetée du tout.
 six fois « 1,52 m ». La même valeur n'est plus cotée qu'une fois par secteur ; le trait
 de mesure, lui, reste tracé partout. Un passage sous le seuil fait exception : son
 étiquette rouge passe avant toutes les autres et ne s'escamote jamais.
+
+### Le devis couvre-t-il l'implantation ?
+
+Le contrôle se fait sur deux grandeurs, et il faut les deux : la **façade au sol**,
+c'est-à-dire le mètre de plinthe, et le **linéaire développé**, c'est-à-dire la
+tablette.
+
+| | Implantation | Devis TILT BC263411 | Écart |
+|---|---|---|---|
+| Façade de rayonnage au sol | 66,3 ml | 56,7 ml (56 plinthes de 1000 + 1 de 660) | **−9,6 ml** |
+| Tablettes | 415 ml | 344 ml (328 de 1000, 6 de 660, 12 pour l'îlot) | **−71 ml** |
+
+Le devis était taillé pour l'implantation précédente : avec les lockers encore sur la
+ligne de séparation, il fallait 58,3 ml de façade et il en livrait 56,7 — ça passait.
+Les quatre modules qui ont pris leur place ajoutent 8 ml de façade et le compte n'y
+est plus. **Il manque une dizaine de modules de 1 m**, soit à peu près soixante-dix
+tablettes, pour poser l'implantation telle qu'elle est dessinée.
+
+Deux façons de retomber sur ses pieds : compléter la commande, ou laisser la ligne de
+séparation en partie nue — elle masque la réserve même sans être garnie sur toute sa
+longueur. Le chiffre est recalculé à chaque contrôle, il n'y a pas à le refaire à la
+main.
 
 ## Raccourcis clavier
 

@@ -323,6 +323,32 @@ function drawZone(ctx: CanvasRenderingContext2D, z: Zone, o: RenderOptions, pal:
   ctx.stroke();
   ctx.setLineDash([]);
 
+  // Un volume sans acces se marque en hachures : c'est la convention du plan
+  // d'agencement pour dire « ici, on n'entre pas ». Les traits sont a 45°, pas
+  // de 10 px a l'ecran, et ne suivent pas le zoom : des hachures qui s'ecartent
+  // en zoomant cessent de se lire comme des hachures.
+  if (z.category === 'inaccessible') {
+    const b = polygonBounds(z.points);
+    const p0 = worldToScreen({ x: b.x, y: b.y }, cam, vp);
+    const p1 = worldToScreen({ x: b.x + b.width, y: b.y + b.height }, cam, vp);
+    const x0 = Math.min(p0.x, p1.x);
+    const y0 = Math.min(p0.y, p1.y);
+    const x1 = Math.max(p0.x, p1.x);
+    const y1 = Math.max(p0.y, p1.y);
+    ctx.save();
+    polyPath(ctx, z.points, cam, vp);
+    ctx.clip();
+    ctx.strokeStyle = o.theme === 'print' ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.4)';
+    ctx.lineWidth = 1;
+    const step = 10;
+    ctx.beginPath();
+    for (let d = y0 - (x1 - x0); d < y1; d += step) {
+      ctx.moveTo(x0, d);
+      ctx.lineTo(x1, d + (x1 - x0));
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 /**

@@ -92,6 +92,8 @@ export type ZoneCategory =
   | 'surgeles'
   | 'hygiene'
   | 'entretien'
+  /** Volume fermé, sans accès : dessiné en hachures sur le plan. */
+  | 'inaccessible'
   | 'autre';
 
 /** Une zone du magasin : polygone ferme. */
