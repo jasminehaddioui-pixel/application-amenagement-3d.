@@ -420,7 +420,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 24;
+export const HAGETMAU_REVISION = 25;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -609,23 +609,25 @@ export function buildHagetmauProject(): Project {
 
   // --- LA SÉPARATION EST UNE FILE DE GONDOLES, PAS UNE CLOISON
   // Le local n'a aucun refend entre l'arrière et la vente. La limite est faite
-  // par une travée double face posée en travers, adossée au mur droit, qui
-  // masque la réserve. Elle laisse à gauche un passage de service de 1,94 m.
-  const dividerAxis = DIVIDER_Y + DOUBLE_D / 2;
-  // 4,00 ml de lockers Amazon, pousses tout au fond : ils sont adosses au mur
-  // de la reserve, hors de la vente implantee. Ils ne prennent plus de place
-  // sur la ligne de separation, qui passe entierement en gondole.
+  // de gondoles double face posées en travers.
+  //
+  // Elle est maintenant CONTINUE d'un mur à l'autre : huit modules de 1,00 m
+  // sur les 8,00 m dans œuvre du magasin, sans passage ni jour. Le client ne
+  // traverse plus, et surtout il ne voit plus la surface de vente non aménagée
+  // qui s'étend derrière — c'était le point : un fond de magasin vide se lit
+  // comme un magasin inachevé.
+  //
+  // Un retour de deux modules la relie aux lockers, perpendiculairement : la
+  // séparation « suit » ainsi jusqu'au fond, et les lockers se trouvent dans
+  // une alcôve fermée sur trois côtés au lieu de flotter dans le volume libre.
+  // 4,00 ml de lockers Amazon, poussés tout au fond, adossés au mur de la
+  // réserve.
   runX(items, LOCKER, BAND_FACE, 'top', SHOP_L, 4);
-  // La ligne de separation reprend les 4,00 m liberes en gondole double face :
-  // 8 ml de facade la ou les lockers n'en offraient aucun.
-  const lockerEnd = runX(items, GONDOLE_H, DIVIDER_Y + DOUBLE_D, 'bottom', SHOP_L, 4);
-  // Puis la file de gondoles, adossée au mur droit.
-  const dividerStart = XR - (TG_LEN + MODULE);
-  items.push(put(TG_H, dividerStart + TG_LEN / 2, dividerAxis, 0));
-  items.push(put(GONDOLE_H, dividerStart + TG_LEN + MODULE / 2, dividerAxis, 0));
-  zones.push(
-    zone('circulation', lockerEnd, DIVIDER_Y, dividerStart - lockerEnd, DOUBLE_D, 'Passage de service'),
-  );
+  const lockerFace = BAND_FACE + LOCKER.d;
+  runX(items, GONDOLE_H, DIVIDER_Y + DOUBLE_D, 'bottom', SHOP_L, 8);
+  // Le retour, de la ligne jusqu'aux lockers.
+  const retourX = SHOP_L + 4 * MODULE;
+  runY(items, GONDOLE_H, retourX, 'left', lockerFace + 0.24, 2);
 
   // --- mur droit : tout le froid y est regroupé. Trois meubles négatifs de deux
   // portes, puis quatre positifs de deux portes, coupés par la gaine technique.
