@@ -336,13 +336,42 @@ const MULTIFREEZE_2P: Spec = {
   shelves: 7,
 };
 
+/**
+ * Le comptoir de caisse, tel que le devis TILT le compose : cinq corps bout à
+ * bout, 2,30 m en tout — dessus inox incliné (CB0001, L 65), dessus inox
+ * horizontal (CB0002, L 65), corps d'angle H 130/90 (CB0003_02, L 50) et
+ * caisson à tiroir (CB0005, L 50). Les corps font 50 à 60 cm de profondeur,
+ * pas le mètre d'une bi-optique : c'est un comptoir monté, pas un tapis.
+ */
 const CAISSE: Spec = {
   catalogId: 'meuble-caisse',
-  name: 'Meuble caisse bi-optique L.1400',
-  reference: 'TILT — bi-optique, matériel professionnel neuf, 1400 × 1000 × 950',
-  w: 1.4,
-  d: 1.0,
-  h: 0.95,
+  name: 'Comptoir de caisse — 5 corps',
+  reference: 'TILT CB0001 + CB0002 + CB0003_02 + CB0005 — 2300 × 600 × 900',
+  w: 2.3,
+  d: 0.6,
+  h: 0.9,
+};
+
+/**
+ * LA CAISSE PMR.
+ *
+ * Arrêté du 8 décembre 2014 : un ERP doit offrir au moins une caisse utilisable
+ * par une personne en fauteuil. Trois conditions, et le plan les tient toutes :
+ *  - un passage libre d'au moins 0,90 m au droit de la caisse ;
+ *  - un espace de manœuvre de 1,50 m pour faire demi-tour devant ;
+ *  - une partie du plan de travail à 0,80 m du sol au plus, pour poser et
+ *    signer sans se lever.
+ * La troisième est tenue par cette tablette escamotable (CB0004 au devis), qui
+ * se rabat côté client au bout du comptoir, du côté de la sortie.
+ */
+const TABLETTE_PMR: Spec = {
+  catalogId: 'meuble-caisse',
+  name: 'Caisse PMR — tablette escamotable H.800',
+  reference: 'TILT CB0004 — 600 × 300, angles rayonnés, H 800',
+  w: 0.6,
+  d: 0.3,
+  h: 0.8,
+  color: '#26a69a',
 };
 
 const ILOT_FL: Spec = {
@@ -420,7 +449,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 27;
+export const HAGETMAU_REVISION = 28;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -733,12 +762,27 @@ export function buildHagetmauProject(): Project {
   // passant derrière le comptoir.
   const POSTE_D = 0.9; // dégagement de service derrière la caisse
   const caisseX = SHOP_L + MURAL_D + POSTE_D + CAISSE.d / 2;
-  const caisseY = 23.5;
+  const caisseY = 23.55; // centré sur la travée d'alcools qu'il protège
   items.push(put(CAISSE, caisseX, caisseY, 90));
+  // La tablette PMR se rabat côté client, au bout du comptoir, du côté de la
+  // sortie : c'est là que la personne se présente, et elle n'empiète que de
+  // 30 cm sur une allée qui en fait plus de 1,70.
+  const caisseFront = caisseX + CAISSE.d / 2;
+  items.push(put(TABLETTE_PMR, caisseFront + TABLETTE_PMR.d / 2, caisseY + CAISSE.w / 2 - 0.45, 90));
   // La zone « caisse » délimite le poste de travail : tout ce qui est mesuré à
   // l'intérieur relève du service, pas de la circulation client.
+  // La zone englobe la tablette PMR : escamotable, elle fait partie du poste et
+  // non de l'allée. Déployée elle empiète de 30 cm, repliée de rien ; la juger
+  // à l'aune d'une allée marchande n'aurait pas de sens. Son dégagement propre
+  // est contrôlé à part, au seuil réglementaire de 0,90 m.
   zones.push(
-    zone('caisse', SHOP_L, caisseY - CAISSE.w / 2 - 0.4, caisseX + CAISSE.d / 2 - SHOP_L, CAISSE.w + 0.8),
+    zone(
+      'caisse',
+      SHOP_L,
+      caisseY - CAISSE.w / 2 - 0.4,
+      caisseFront + TABLETTE_PMR.d - SHOP_L,
+      CAISSE.w + 0.8,
+    ),
   );
 
   // L'îlot fruits et légumes, dans le bon sens — ses 2,10 m de façade présentés
@@ -760,7 +804,9 @@ export function buildHagetmauProject(): Project {
   //
   // Il est centré entre le comptoir et la rive droite : les deux dégagements
   // latéraux sont égaux, et l'îlot reste dans le champ de la porte.
-  const caisseFace = caisseX + CAISSE.d / 2;
+  // L'îlot se centre sur le nu du poste de caisse TABLETTE DÉPLOYÉE : c'est la
+  // position la plus défavorable, et c'est elle qui doit tenir les 1,50 m.
+  const caisseFace = caisseFront + TABLETTE_PMR.d;
   const riveDroite = XR - PRESSE.d;
   const ilotX = (caisseFace + riveDroite) / 2;
   const ilotY = lowEnd + PMR_AISLE + ILOT_FL.d / 2;

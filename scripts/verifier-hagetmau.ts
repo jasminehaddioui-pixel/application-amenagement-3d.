@@ -234,6 +234,56 @@ if (entrance) {
   }
 }
 
+// ------------------------------------------------------------- caisse PMR
+// Arrêté du 8 décembre 2014 : au moins une caisse doit être utilisable par une
+// personne en fauteuil. Le passage libre au droit de cette caisse doit faire
+// 0,90 m au minimum, et il faut 1,50 m devant pour faire demi-tour. L'analyse
+// des circulations ne peut pas le dire : elle écarte le poste de caisse, qui
+// n'est pas une allée marchande. On le mesure donc ici.
+const MIN_CAISSE_PMR = 0.9;
+const MIN_MANOEUVRE = 1.5;
+const pmr = itemBoxes.find((b) => b.label.startsWith('Caisse PMR'));
+if (!pmr) {
+  problems.push('aucune caisse PMR : la tablette escamotable est absente du plan');
+} else {
+  // Largeur libre à l'est de la tablette déployée, dans sa bande.
+  let libre = shell.x1 - pmr.x1;
+  let obstacle = 'mur';
+  for (const b of itemBoxes) {
+    if (b === pmr) continue;
+    if (b.y1 <= pmr.y0 + 0.005 || b.y0 >= pmr.y1 - 0.005) continue;
+    if (b.x0 < pmr.x1) continue;
+    if (b.x0 - pmr.x1 < libre) {
+      libre = b.x0 - pmr.x1;
+      obstacle = b.label;
+    }
+  }
+  console.log(
+    `caisse PMR           ${libre.toFixed(2)} m de passage libre, tablette déployée` +
+      `   (minimum ${MIN_CAISSE_PMR.toFixed(2)} m ; face : ${obstacle})`,
+  );
+  if (libre < MIN_CAISSE_PMR - 0.005) {
+    problems.push(
+      `caisse PMR : ${libre.toFixed(2)} m de passage seulement, ${obstacle} en face`,
+    );
+  }
+  // Espace de manœuvre devant le comptoir, tablette repliée.
+  const comptoir = itemBoxes.find((b) => b.label.startsWith('Comptoir de caisse'));
+  if (comptoir) {
+    let devant = shell.x1 - comptoir.x1;
+    for (const b of itemBoxes) {
+      if (b === comptoir || b === pmr) continue;
+      if (b.y1 <= comptoir.y0 + 0.005 || b.y0 >= comptoir.y1 - 0.005) continue;
+      if (b.x0 < comptoir.x1) continue;
+      devant = Math.min(devant, b.x0 - comptoir.x1);
+    }
+    console.log(`  manœuvre devant    ${devant.toFixed(2)} m   (minimum ${MIN_MANOEUVRE.toFixed(2)} m)`);
+    if (devant < MIN_MANOEUVRE - 0.005) {
+      problems.push(`caisse PMR : ${devant.toFixed(2)} m devant le comptoir, demi-tour impossible`);
+    }
+  }
+}
+
 if (dressed.length) {
   console.log('');
   console.log(`poteaux habillés   ${dressed.length}`);

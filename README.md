@@ -237,7 +237,7 @@ Sources utilisées, par ordre d'autorité :
 | Dossier Technique Amiante n° 25/1412/BARICOS, § 7.1 | confirme la distribution : locaux au fond, réserves en retour à gauche, magasin sur le reste |
 | Plan d'implantation `hagetmau_2` | lockers Amazon, presse, entrée en pignon, largeurs d'allées visées |
 | Devis RAY-ORG n° DE2026-133 | muraux h. 2200 (module 1000, **tablette 1000 × 470**, 17,12 ml), 8 modules centraux double face h. 2200, 4 têtes de gondole 1,03 ml, modules et têtes h. 1500 |
-| Trame devis TILT | caisse bi-optique, matériel professionnel neuf, 1400 × 1000 × 950 ; îlot fruits et légumes H 155 de 2 ml |
+| Devis TILT BC263411 / DE264031 | le comptoir de caisse en **cinq corps** — dessus inox incliné CB0001 (L 65), dessus inox horizontal CB0002 (L 65), corps d'angle CB0003_02 (L 50), caisson à tiroir CB0005 (L 50) — et la **tablette PMR escamotable CB0004** (600 × 300, H 800) ; îlot fruits et légumes |
 | Annexe `paniersympahagetmauplan` | nomenclature de mobilier relevée sur le plan validé : cote hors tout de l'îlot fruits et légumes, **1600 × 2600 × 1200** |
 | Dossier technique EPTA n° 260710-6140B | cotes hors tout exactes du froid : EIS 162 HP (1875 × 786 × 2035), EIS 112 HP (1250 × 786 × 2032), Multifreeze Plus Efficia 3P (2100 × 763 × 2033) |
 
@@ -262,7 +262,8 @@ la ligne visible à cet endroit sur le relevé est une ligne de cote, pas un mur
 | Lockers Amazon | **4,00 ml poussés tout au fond**, adossés au mur de la réserve, hors de la vente implantée. Ils libèrent leurs 4,00 m sur la ligne de séparation, qui rend 8 ml de façade là où les lockers n'en offraient aucune |
 | Surface de vente exploitée | 19,40 × 8,00 m, deux files de gondoles, froid en périphérie droite, muraux en périphérie gauche |
 | Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 7 modules simple face à dos plein là où il n'y a pas de mur — la ligne descend jusqu'au départ du mur de flanc, à 14,20 m, de sorte qu'elle longe toute la limite du bloc bureaux puis tout le fond d'aile sans accès — puis **un frigo deux portes**, 6 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
-| Poste de caisse | monté **en comptoir** : la caisse est parallèle à la travée d'alcools forts et décalée de 90 cm devant elle. L'hôte de caisse travaille dans cet intervalle, dos aux bouteilles ; le client ne peut les atteindre qu'en passant derrière le comptoir. Les 90 cm sont un dégagement de service, pas une allée : le contrôle de circulation les écarte |
+| Poste de caisse | monté **en comptoir de 2,30 m**, tel que le devis le compose : cinq corps bout à bout, 60 cm de profondeur — un comptoir, pas un tapis. Il est parallèle à la travée d'alcools forts et décalé de 90 cm devant elle. L'hôte de caisse travaille dans cet intervalle, dos aux bouteilles ; le client ne peut les atteindre qu'en passant derrière le comptoir. Les 90 cm sont un dégagement de service, pas une allée : le contrôle de circulation les écarte |
+| **Caisse PMR** | la **tablette escamotable** (CB0004 au devis) se rabat côté client au bout du comptoir, du côté de la sortie : c'est la partie du plan de travail à 0,80 m du sol qu'exige l'arrêté. Déployée elle empiète de 30 cm sur une allée qui en fait 1,86 : il reste **1,56 m de passage libre** pour un minimum réglementaire de 0,90 m |
 | Avant-magasin | **îlot fruits et légumes au centre**, 2100 × 1600 × 1200, ses 2,10 m de façade présentés au client, centré entre le comptoir et la rive droite et **dégagé de 1,50 m sur ses quatre côtés**. Le comptoir occupe toute la largeur de gauche, la presse le mur droit, où elle habille le poteau P5. Paniers et chariots se rangent contre la vitrine, à droite |
 | Façade sur rue | devanture vitrée : vitrine fixe, porte vitrée automatique à deux vantaux, vitrine fixe — d'après le BAT Agelia « Panier Sympa de Hagetmau, mise en situation V2 » |
 | Total | 16,20 × 25,85 m dans œuvre, 155 m² de vente exploitée, 58 m² de vente encore libre, 39,7 m² de réserve |
@@ -284,6 +285,8 @@ C'est aussi le seuil utilisé par l'analyse de circulation du logiciel.
 | Portes de la réserve | deux passages de 1,50 m |
 | Porte d'entrée automatique | 1,80 m de passage libre, sans seuil ni battant |
 | Portes des bureaux | 0,90 m |
+| Caisse PMR, tablette déployée | **1,56 m** de passage libre (minimum 0,90 m) |
+| Manœuvre devant le comptoir | **1,86 m** (minimum 1,50 m) |
 | Tour de l'îlot fruits et légumes | **1,50 m** devant et derrière, 1,51 m de chaque côté |
 | Passage le plus étroit du magasin | **1,50 m** |
 | Dégagement devant l'entrée | **1,50 m au moins**, sur toute la largeur de la porte |
@@ -393,7 +396,15 @@ qu'aucune porte ne descend sous 0,90 m. Il mesure aussi le **dégagement devant
 l'entrée**, sur toute la largeur de la porte : l'analyse des circulations ne peut pas
 le voir, puisqu'elle ignore les écarts de moins de 60 cm qu'elle prend pour du jeu de
 pose — un meuble posé à 10 cm de la façade, en plein devant la porte, lui échappe donc
-alors qu'il barre l'entrée. Les poteaux sont traités à part : un poteau
+alors qu'il barre l'entrée.
+
+Il contrôle enfin la **caisse PMR**. L'arrêté du 8 décembre 2014 demande qu'au moins
+une caisse soit utilisable par une personne en fauteuil : 0,90 m de passage libre au
+droit de la caisse, 1,50 m pour faire demi-tour devant, et une partie du plan de
+travail à 0,80 m du sol au plus. Là non plus l'analyse des circulations ne peut rien
+dire, puisqu'elle écarte le poste de caisse, qui n'est pas une allée marchande. La
+tablette escamotable est d'ailleurs mesurée **déployée** — c'est la position la plus
+défavorable, et c'est sur elle que l'îlot fruits et légumes est centré. Les poteaux sont traités à part : un poteau
 entièrement contenu dans l'emprise d'un meuble est listé comme habillé, un
 recouvrement partiel reste une erreur.
 
