@@ -92,7 +92,6 @@ essaie, au lieu d'échouer en silence.
 | Poteaux | section rectangulaire ou circulaire |
 | Zones | polygones nommés et colorés, surface calculée. La catégorie **« Sans accès »** se dessine en hachures : c'est la convention du plan d'agencement pour un volume fermé où l'on n'entre pas, et il ne compte dans aucune surface exploitée |
 | Cotations | cotations manuelles + **cotation automatique de tout le plan** : longueur de chaque mur, largeur de chaque baie, section de chaque poteau, largeur et profondeur de chaque meuble. Chaque famille n'apparaît qu'au zoom où elle reste lisible, de sorte que la vue d'ensemble ne se noie pas sous les chiffres |
-| Nomenclature | **repères numérotés + légende cotée**, posée sur le plan. Les meubles identiques partagent un numéro : 66 meubles tiennent en dix-sept lignes. Trois modes au choix — repères, nom du modèle sur le meuble, ou rien |
 
 - **Grille** au pas réglable et **aimantation** (grille, extrémités et milieux de murs,
   sommets de zones, coins d'objets, projection sur l'axe d'un mur).
@@ -237,7 +236,7 @@ Sources utilisées, par ordre d'autorité :
 | Dossier Technique Amiante n° 25/1412/BARICOS, § 7.1 | confirme la distribution : locaux au fond, réserves en retour à gauche, magasin sur le reste |
 | Plan d'implantation `hagetmau_2` | lockers Amazon, presse, entrée en pignon, largeurs d'allées visées |
 | Devis RAY-ORG n° DE2026-133 | muraux h. 2200 (module 1000, **tablette 1000 × 470**, 17,12 ml), 8 modules centraux double face h. 2200, 4 têtes de gondole 1,03 ml, modules et têtes h. 1500 |
-| Devis TILT BC263411 / DE264031 | le comptoir de caisse en **cinq corps** — dessus inox incliné CB0001 (L 65), dessus inox horizontal CB0002 (L 65), corps d'angle CB0003_02 (L 50), caisson à tiroir CB0005 (L 50) — et la **tablette PMR escamotable CB0004** (600 × 300, H 800) ; îlot fruits et légumes |
+| Devis TILT BC263411 / DE264031 V4 | le comptoir de caisse en **cinq corps** — dessus inox incliné CB0001 (L 65), dessus inox horizontal CB0002 (L 65), corps d'angle CB0003_02 (L 50), caisson à tiroir CB0005 (L 50) — et la **tablette PMR escamotable CB0004** (600 × 300, H 800) ; îlot fruits et légumes. Les deux documents sont ligne pour ligne identiques : 56,7 ml de plinthe, 344 ml de tablette, 12 678,35 € HT |
 | Annexe `paniersympahagetmauplan` | nomenclature de mobilier relevée sur le plan validé : cote hors tout de l'îlot fruits et légumes, **1600 × 2600 × 1200** |
 | Dossier technique EPTA n° 260710-6140B | cotes hors tout exactes du froid : EIS 162 HP (1875 × 786 × 2035), EIS 112 HP (1250 × 786 × 2032), Multifreeze Plus Efficia 3P (2100 × 763 × 2033) |
 
@@ -255,13 +254,11 @@ la ligne visible à cet endroit sur le relevé est une ligne de cote, pas un mur
 | | |
 |---|---|
 | **Réserve**, bande du fond, 2,45 m de profondeur sur toute la largeur | 39,7 m², c'est le seul local de stockage : c'est là que sont les groupes. Cinq racks lourds adossés au mur du fond, allée de service de 1,35 m devant |
-| **Bureau 1** et **Bureau 2**, dans l'aile gauche | 15,9 et 16,4 m², les seuls autres locaux cloisonnés, conservés tels quels. Le bloc est **fermé sur ses quatre côtés** : sans son mur du bas, le Bureau 2 ouvrait sur le fond de l'aile |
-| **Fond de l'aile**, sous le Bureau 2 | 22,0 m² **sans accès** : une fois le bloc bureaux fermé, cette bande n'est desservie ni par une porte ni par un passage. Elle est hachurée sur le plan et ne compte dans aucune surface exploitée |
+| **Bureau 1** et **Bureau 2**, dans l'aile gauche | 15,9 et 16,4 m², les seuls autres locaux cloisonnés, conservés tels quels |
 | Reste du volume, hors vente implantée | **de la surface de vente non aménagée**, 68 m². Ce n'est pas de la réserve : c'est du volume disponible, comptabilisé à part de la surface exploitée |
-| Fond de la vente | la ligne de séparation **contourne les lockers** en U : deux joues perpendiculaires remontent jusqu'au mur de la réserve et forment une alcôve de 3,53 m de large, les lockers en ferment le fond, et la ligne reprend à l'est de la joue droite jusqu'au mur. Le client entre dans l'alcôve depuis l'allée de tête, atteint les lockers, et ne voit à aucun moment la vente non aménagée : les joues la masquent à gauche comme à droite, la ligne la masque à l'est. C'est le mobilier qui ferme la vente, il n'y a pas de cloison. **L'angle haut-droit est fait** : la ligne est calée sur le mur et non sur la joue, de sorte que les 6 cm de battement tombent à l'intérieur ; le premier mural de la rive droite démarre au nu de la ligne et tourne à 90°, collé au mur. Les deux travées se rejoignent sans jour |
-| Lockers Amazon | **4,00 ml poussés tout au fond**, adossés au mur de la réserve, hors de la vente implantée. Ils libèrent leurs 4,00 m sur la ligne de séparation, qui rend 8 ml de façade là où les lockers n'en offraient aucune |
+| Fond de la vente | **4,00 ml de lockers Amazon** côté gauche, un passage de service de 1,97 m, puis une gondole double face adossée au mur droit : c'est le mobilier qui ferme la vente, il n'y a pas de cloison |
 | Surface de vente exploitée | 19,40 × 8,00 m, deux files de gondoles, froid en périphérie droite, muraux en périphérie gauche |
-| Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 7 modules simple face à dos plein là où il n'y a pas de mur — la ligne descend jusqu'au départ du mur de flanc, à 14,20 m, de sorte qu'elle longe toute la limite du bloc bureaux puis tout le fond d'aile sans accès — puis **un frigo deux portes**, 6 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
+| Rive gauche | **une gondole continue** du fond de vente jusqu'à la caisse : 6 modules simple face à dos plein là où il n'y a pas de mur, **un frigo deux portes**, puis 7 muraux, le départ à fond perforé, et 2 modules d'alcools forts |
 | Poste de caisse | monté **en comptoir de 2,30 m**, tel que le devis le compose : cinq corps bout à bout, 60 cm de profondeur — un comptoir, pas un tapis. Il est parallèle à la travée d'alcools forts et décalé de 90 cm devant elle. L'hôte de caisse travaille dans cet intervalle, dos aux bouteilles ; le client ne peut les atteindre qu'en passant derrière le comptoir. Les 90 cm sont un dégagement de service, pas une allée : le contrôle de circulation les écarte |
 | **Caisse PMR** | la **tablette escamotable** (CB0004 au devis) se rabat côté client au bout du comptoir, du côté de la sortie : c'est la partie du plan de travail à 0,80 m du sol qu'exige l'arrêté. Déployée elle empiète de 30 cm sur une allée qui en fait 1,86 : il reste **1,56 m de passage libre** pour un minimum réglementaire de 0,90 m |
 | Avant-magasin | **îlot fruits et légumes au centre**, 2100 × 1600 × 1200, ses 2,10 m de façade présentés au client, centré entre le comptoir et la rive droite et **dégagé de 1,50 m sur ses quatre côtés**. Le comptoir occupe toute la largeur de gauche, la presse le mur droit, où elle habille le poteau P5. Paniers et chariots se rangent contre la vitrine, à droite |
@@ -326,12 +323,6 @@ chaque côté — l'îlot occupe toute la place disponible, le maximum théoriqu
 Le rayonnage est à sa cote réelle — tablette de **470 mm utiles**, donc 470 en simple
 face et 940 en double face, et non les 550 / 1000 d'un rayonnage standard.
 
-**Le froid est regroupé contre la gaine technique.** Les alimentations y arrivent :
-moins de courant et moins de condensats à tirer, et les deux groupes de frais ne sont
-plus séparés que par la gaine elle-même. Le haut de la rive droite, le point le plus
-éloigné de la gaine, est repassé en rayonnage, et 87 cm restent libres devant la gaine
-pour y accéder.
-
 **Ce qui commande la largeur des allées, c'est le meuble le plus profond de chaque
 rive.** Tant que la rive gauche ne portait que du rayonnage, les files centrales
 étaient calées sur 470 à gauche et 786 à droite, et les trois allées faisaient 1,62 m.
@@ -359,16 +350,16 @@ coffre pas une gaine dans un meuble frigorifique.
 
 | Poste | Posé | Devis | Écart |
 |---|---|---|---|
-| Muraux h. 2200 | 11 modules + 1 départ à fond perforé | 17,12 ml | −5 ml : il n'y a de mur où s'adosser qu'à partir de 14,20 m sur la rive gauche, et un module cède sa place au frigo |
+| Muraux h. 2200 | 12 modules + 1 départ à fond perforé | 17,12 ml | −4 ml : pas de mur partout, et un module cède sa place au frigo de la rive gauche |
 | Présentoir presse | 1 | 1 | conforme |
-| Gondoles simple face à dos plein | 7 modules | — | poste nouveau, remplace les muraux là où il n'y a pas de mur : la ligne ferme la vente le long des bureaux et du fond d'aile |
+| Gondoles simple face à dos plein | 6 modules | — | poste nouveau, remplace les muraux là où il n'y a pas de mur |
 | Gondole alcools forts | 2 modules | — | poste nouveau |
 | Modules centraux h. 2200 | 9 (8 en files + 1 au fond) | 8 | +1 |
 | Têtes de gondole h. 2200 | 5 | 4 | +1 |
 | Modules h. 1500 | 5 (2 en file A, 3 en file B) | 5 | conforme |
 | Têtes de gondole h. 1500 | 4 | 4 | conforme |
 | Îlot fruits et légumes | 1 (2100 × 1600 × 1200) | 1 | ramené à 2,10 m de façade pour tenir les 1,50 m latéraux |
-| Lockers Amazon | 4,00 ml, au fond | — | selon la consigne |
+| Lockers Amazon | 4,00 ml | — | selon la consigne |
 | Froid positif | **5 meubles de 2 portes** (EIS 112 HP), soit 10 portes — 4 sur la rive droite, 1 sur la rive gauche | 10 portes en 12 modèles panachés | même nombre de portes, parc homogène |
 | Froid négatif | **3 meubles de 2 portes** (Multifreeze 2P), soit 6 portes | 6 portes en 2 meubles de 3 portes | même nombre de portes, meubles plus petits |
 
@@ -403,37 +394,12 @@ une caisse soit utilisable par une personne en fauteuil : 0,90 m de passage libr
 droit de la caisse, 1,50 m pour faire demi-tour devant, et une partie du plan de
 travail à 0,80 m du sol au plus. Là non plus l'analyse des circulations ne peut rien
 dire, puisqu'elle écarte le poste de caisse, qui n'est pas une allée marchande. La
-tablette escamotable est d'ailleurs mesurée **déployée** — c'est la position la plus
-défavorable, et c'est sur elle que l'îlot fruits et légumes est centré. Les poteaux sont traités à part : un poteau
+tablette escamotable est mesurée **déployée** — c'est la position la plus défavorable,
+et c'est sur elle que l'îlot fruits et légumes est centré.
+
+Les poteaux sont traités à part : un poteau
 entièrement contenu dans l'emprise d'un meuble est listé comme habillé, un
 recouvrement partiel reste une erreur.
-
-### Lisibilité d'un plan chargé
-
-Un plan d'agencement complet porte vite plus de texte que de place : soixante-six
-meubles, dix-huit zones, les cotes du gros œuvre, celles du mobilier et les largeurs
-d'allées. Trois mécanismes le gardent lisible, et ils travaillent ensemble.
-
-**Les repères.** Écrire « Gondole centrale double face h.2200 » sur un meuble d'un
-mètre, c'est une étiquette quatre fois plus large que le meuble qu'elle désigne. Le
-plan porte donc un numéro par meuble et une **légende cotée** en bas à gauche, qui le
-développe : modèle, nombre, largeur × profondeur × hauteur. Les meubles identiques
-partagent un numéro, si bien que la légende tient en dix-sept lignes pour soixante-six
-meubles. Elle est dessinée sur le plan et non dans l'interface, donc elle suit le plan
-à l'écran, à l'impression et dans le PDF exporté. Sur un écran étroit elle se resserre
-— police plus petite, colonne des cotes retirée, le plan étant déjà coté.
-
-**Les étiquettes de zone cèdent par ordre de surface.** Elles étaient écrites dans
-l'ordre du tableau et ne s'escamotaient jamais : « Vente non aménagée », « Passage de
-service » et « Allée de tête » finissaient empilées. Elles sont maintenant posées de la
-plus grande zone à la plus petite, toutes escamotables — la grande garde son nom, la
-petite cède la place — et une zone trop étroite à l'écran pour contenir son nom n'est
-pas étiquetée du tout.
-
-**Les mesures d'allée ne se répètent plus.** Une allée bordée de six modules produisait
-six fois « 1,52 m ». La même valeur n'est plus cotée qu'une fois par secteur ; le trait
-de mesure, lui, reste tracé partout. Un passage sous le seuil fait exception : son
-étiquette rouge passe avant toutes les autres et ne s'escamote jamais.
 
 ### Le devis couvre-t-il l'implantation ?
 
@@ -441,25 +407,17 @@ Le contrôle se fait sur deux grandeurs, et il faut les deux : la **façade au s
 c'est-à-dire le mètre de plinthe, et le **linéaire développé**, c'est-à-dire la
 tablette.
 
-| | Implantation | Devis TILT BC263411 | Écart |
+| | Implantation | Devis TILT | Écart |
 |---|---|---|---|
-| Façade de rayonnage au sol | 70,2 ml | 56,7 ml (56 plinthes de 1000 + 1 de 660) | **−13,6 ml** |
-| Tablettes | 442 ml | 344 ml (328 de 1000, 6 de 660, 12 pour l'îlot) | **−98 ml** |
+| Façade de rayonnage au sol | 58,3 ml | 56,7 ml | −1,6 ml |
+| Tablettes | 359 ml | 344 ml | −15 ml |
 
-Le devis était taillé pour l'implantation d'origine : avec les lockers encore sur la
-ligne de séparation et un passage de service ouvert, il fallait 58,3 ml de façade et
-il en livrait 56,7 — ça passait. Trois décisions l'ont creusé :
-
-| Décision | Façade ajoutée |
-|---|---|
-| Lockers poussés au fond, leurs 4,00 m repris en gondole | +8,0 ml |
-| Séparation en U autour des lockers (joues + ligne) | +3,9 ml |
-
-**Il manque donc environ quatorze modules de 1 m**, soit une centaine de tablettes. Le
-devis DE264031 V4 ne change rien à ce compte : il est ligne pour ligne identique au
-bon de commande BC263411, même total de 12 678,35 € HT.
-
-Le chiffre est recalculé à chaque contrôle, il n'y a pas à le refaire à la main.
+**Le compte y est, à un module et demi près.** C'est la vertu de cette implantation :
+elle tient dans le matériel commandé. Les variantes essayées ensuite — lockers poussés
+au fond et leurs 4,00 m repris en gondole, ligne de séparation fermée, retour vers les
+lockers — ajoutaient chacune du linéaire et creusaient l'écart jusqu'à dix-neuf
+modules manquants. Le chiffre est recalculé à chaque contrôle, il n'y a pas à le
+refaire à la main.
 
 ## Raccourcis clavier
 

@@ -449,7 +449,7 @@ export const HAGETMAU_NAME = 'Panier Sympa — Hagetmau';
  * resservir indéfiniment l'ancien plan, quelle que soit la mise en ligne.
  * L'ancienne copie n'est pas effacée : elle reste dans la liste des projets.
  */
-export const HAGETMAU_REVISION = 28;
+export const HAGETMAU_REVISION = 29;
 
 /** Identifiant du projet de référence, porteur de sa révision. */
 export const HAGETMAU_ID = `hagetmau-r${HAGETMAU_REVISION}`;
@@ -523,9 +523,6 @@ export function buildHagetmauProject(): Project {
   walls.push(offRight);
   const offMid = wall({ x: XL - h, y: OFF_MID }, { x: OFF_R, y: OFF_MID }, 'partition', PART);
   walls.push(offMid);
-  // Le bloc bureaux est ferme en bas : un local se ferme sur ses quatre cotes,
-  // et sans ce mur le Bureau 2 ouvrait sur le fond de l'aile.
-  walls.push(wall({ x: XL - h, y: OFF_BOTTOM }, { x: OFF_R, y: OFF_BOTTOM }, 'wall', WALL));
   openings.push(door(offRight.id, 1.6, 0.9)); // Bureau 1
   openings.push(door(offRight.id, 4.7, 0.9)); // Bureau 2
 
@@ -555,32 +552,7 @@ export function buildHagetmauProject(): Project {
   // n'est donc pas comptée dans les mètres carrés de vente.
   zones.push(zone('autre', XL, BAND_FACE, XR - XL, OFF_TOP - h - BAND_FACE, 'Vente non aménagée'));
   zones.push(zone('autre', OFF_R + h, OFF_TOP - h, XR - OFF_R - h, SALES_TOP - OFF_TOP + h, 'Vente non aménagée'));
-  // Le couloir qui longe les bureaux dessert leurs deux portes et s'arrete au
-  // mur du bas : au-dela, on n'entre plus.
-  zones.push(
-    zone('autre', OFF_R + h, SALES_TOP, SHOP_L - OFF_R - h, OFF_BOTTOM - SALES_TOP, 'Vente non aménagée'),
-  );
-
-  // --- le fond de l'aile : ferme, sans acces
-  // Une fois le Bureau 2 ferme en bas, la bande qui va de son mur jusqu'au mur
-  // biais n'est plus desservie : ni porte, ni passage. Elle est hachuree, comme
-  // tout volume ou l'on n'entre pas, et ne compte dans aucune surface
-  // exploitee. Son bord bas suit le nu interieur du mur biais.
-  const biaisY = (x: number) => 15.2 - ((x - (XL - h)) * 1.0) / 8.2 - h * (8.26 / 8.2);
-  zones.push({
-    id: uid('z'),
-    kind: 'zone',
-    name: 'Fond de l’aile — sans accès',
-    category: 'inaccessible',
-    points: [
-      { x: XL, y: OFF_BOTTOM + h },
-      { x: SHOP_L - WALL, y: OFF_BOTTOM + h },
-      { x: SHOP_L - WALL, y: biaisY(SHOP_L - WALL) },
-      { x: XL, y: biaisY(XL) },
-    ],
-    color: ZONE_PRESET_BY_CATEGORY.inaccessible.color,
-    opacity: 0.2,
-  });
+  zones.push(zone('autre', OFF_R + h, SALES_TOP, SHOP_L - OFF_R - h, WING_END - SALES_TOP, 'Vente non aménagée'));
 
   // ------------------------------------------------- poteaux relevés au plan
   const col = (x: number, y: number, w: number, d: number, name: string) => ({
@@ -638,66 +610,31 @@ export function buildHagetmauProject(): Project {
 
   // --- LA SÉPARATION EST UNE FILE DE GONDOLES, PAS UNE CLOISON
   // Le local n'a aucun refend entre l'arrière et la vente. La limite est faite
-  // de gondoles double face posées en travers.
-  //
-  // Elle CONTOURNE LES LOCKERS plutôt que de passer devant. Fermer tout droit
-  // réglait bien la vue mais enfermait les lockers derrière la ligne : plus
-  // personne n'y accédait. La ligne dessine donc un U —
-  //
-  //   · deux retours perpendiculaires remontent de la ligne jusqu'aux lockers
-  //     et forment les deux joues d'une alcôve de 3,53 m de large ;
-  //   · les lockers ferment le fond de l'alcôve, adossés au mur de la réserve ;
-  //   · la ligne proprement dite ne reprend qu'à l'est du retour droit, et file
-  //     jusqu'au mur.
-  //
-  // Le client entre dans l'alcôve depuis la vente, atteint les lockers, et ne
-  // voit à aucun moment la surface de vente non aménagée : les deux joues la
-  // masquent à gauche comme à droite, la ligne la masque à l'est.
-  //
-  // 4,00 ml de lockers Amazon, poussés tout au fond, adossés au mur de la
-  // réserve.
-  runX(items, LOCKER, BAND_FACE, 'top', SHOP_L, 4);
-  const lockerFace = BAND_FACE + LOCKER.d; // 3,45 — nu avant des lockers
-  const alcoveTop = lockerFace + 0.18; // jeu de pose devant les lockers
-  // Joue gauche : simple face à dos plein, le dos tourné au volume libre de
-  // l'aile. Elle prolonge vers le fond la ligne de la rive gauche.
-  runY(items, GONDOLE_SF, SHOP_L, 'left', alcoveTop, 3);
-  // Joue droite : double face, car son autre côté borde la ligne de séparation.
-  const alcoveRight = SHOP_L + 4 * MODULE; // 12,40 — aplomb du bout des lockers
-  runY(items, GONDOLE_H, alcoveRight, 'left', alcoveTop, 3);
-  // La ligne reprend à l'est de la joue droite et file jusqu'au mur. Elle est
-  // calée sur le MUR et non sur la joue : les 6 cm de battement tombent ainsi à
-  // l'intérieur, contre la joue, au lieu de laisser un créneau ouvert dans
-  // l'angle du magasin. L'angle se ferme avec le premier mural de la rive
-  // droite, qui démarre au nu de la ligne : les deux travées se rejoignent à
-  // angle droit, sans jour.
-  runX(items, GONDOLE_H, DIVIDER_Y + DOUBLE_D, 'bottom', XR - 3 * MODULE, 3);
+  // par une travée double face posée en travers, adossée au mur droit, qui
+  // masque la réserve. Elle laisse à gauche un passage de service de 1,94 m.
+  const dividerAxis = DIVIDER_Y + DOUBLE_D / 2;
+  // 4,00 ml de lockers Amazon en fond de vente, côté gauche.
+  const lockerEnd = runX(items, LOCKER, DIVIDER_Y + DOUBLE_D, 'bottom', SHOP_L, 4);
+  // Puis la file de gondoles, adossée au mur droit.
+  const dividerStart = XR - (TG_LEN + MODULE);
+  items.push(put(TG_H, dividerStart + TG_LEN / 2, dividerAxis, 0));
+  items.push(put(GONDOLE_H, dividerStart + TG_LEN + MODULE / 2, dividerAxis, 0));
   zones.push(
-    zone(
-      'circulation',
-      SHOP_L + MURAL_D,
-      BAND_FACE,
-      alcoveRight - SHOP_L - MURAL_D,
-      SALES_TOP - BAND_FACE,
-      'Accès lockers',
-    ),
+    zone('circulation', lockerEnd, DIVIDER_Y, dividerStart - lockerEnd, DOUBLE_D, 'Passage de service'),
   );
 
   // --- mur droit : tout le froid y est regroupé. Trois meubles négatifs de deux
   // portes, puis quatre positifs de deux portes, coupés par la gaine technique.
-  // Le froid est regroupé CONTRE LA GAINE TECHNIQUE, là où arrivent les
-  // alimentations : moins de courant et moins de condensats à tirer, et les
-  // deux groupes de frais ne sont plus séparés que par la gaine elle-même. Le
-  // haut de la rive, le point le plus éloigné de la gaine, repasse en
-  // rayonnage. Les 87 cm laissés devant la gaine en gardent l'accès libre.
-  const gaineTop = fromFront(10.0) - 0.55; // 15,50
-  let y = runY(items, MURAL, XR, 'right', SALES_TOP, 1); // au nu de la séparation : l'angle est fait
-  const surgTop = y + 0.1;
-  y = runY(items, MULTIFREEZE_2P, XR, 'right', surgTop, 3); // 6 portes négatives
+  const surgTop = SALES_TOP + 0.1;
+  let y = runY(items, MULTIFREEZE_2P, XR, 'right', surgTop, 3); // 6 portes négatives
   zones.push(zone('surgeles', XR - 0.9, surgTop, 0.9, y - surgTop));
+  const gaineTop = fromFront(10.0) - 0.55; // 15,50
   const frais1 = y + 0.1;
   y = runY(items, EIS_112, XR, 'right', frais1, 2);
   zones.push(zone('frais', XR - 0.9, frais1, 0.9, y - frais1));
+  // Le recul dégage 1,97 m de mur avant la gaine : un mural s'y loge, et les
+  // 87 cm restants laissent l'accès à la gaine technique.
+  runY(items, MURAL, XR, 'right', y + 0.1, 1);
   const frais2 = gaineTop + 1.1 + 0.1; // reprise après la gaine
   y = runY(items, EIS_112, XR, 'right', frais2, 2);
   zones.push(zone('frais', XR - 0.9, frais2, 0.9, y - frais2, 'Frais (suite)'));
@@ -709,19 +646,16 @@ export function buildHagetmauProject(): Project {
   // Le mur de flanc ne commence qu'au droit du mur biais ; au-dessus, la ligne
   // est faite de modules simple face à dos plein, autoportants, qui ferment la
   // vente côté volume libre. Elle coiffe au passage les poteaux P2 et P1.
-  // Sept modules à dos plein, calés pour coiffer les poteaux P2 (module 4) et
-  // P1 (module 6). La ligne est prolongée jusqu'au départ du mur de flanc, à
-  // 14,20 m : elle longe ainsi toute la limite du bloc bureaux puis tout le
-  // fond d'aile sans accès, et ferme la vente sur ce côté d'un bout à l'autre.
-  // Au-delà, le mur existe et le rayonnage s'y adosse.
-  let yl = runY(items, GONDOLE_SF, SHOP_L, 'left', 6.9, 7);
+  // Le départ suit le recul : six modules au lieu de cinq, calés pour coiffer
+  // les poteaux P2 (module 4) et P1 (module 6).
+  let yl = runY(items, GONDOLE_SF, SHOP_L, 'left', 6.9, 6);
   // Un frigo deux portes sur la rive gauche, au droit du premier groupe de
   // frais de la rive droite : les deux faces froides se regardent, le client
   // fait son frais sans traverser le magasin. C'est lui qui commande désormais
   // la largeur de l'allée gauche.
   yl = runY(items, EIS_112, SHOP_L, 'left', yl + 0.1, 1);
   zones.push(zone('frais', SHOP_L, yl - EIS_112.w, 0.9, EIS_112.w, 'Frais rive gauche'));
-  yl = runY(items, MURAL, SHOP_L, 'left', yl + 0.1, 6);
+  yl = runY(items, MURAL, SHOP_L, 'left', yl + 0.1, 7);
   yl = runY(items, MURAL_PERF, SHOP_L, 'left', yl + 0.1, 1); // pâtisserie
   // Les alcools forts terminent la rive, juste derrière la caisse : sous
   // surveillance directe de l'hôte de caisse.
@@ -765,8 +699,7 @@ export function buildHagetmauProject(): Project {
   const caisseY = 23.55; // centré sur la travée d'alcools qu'il protège
   items.push(put(CAISSE, caisseX, caisseY, 90));
   // La tablette PMR se rabat côté client, au bout du comptoir, du côté de la
-  // sortie : c'est là que la personne se présente, et elle n'empiète que de
-  // 30 cm sur une allée qui en fait plus de 1,70.
+  // sortie : c'est là que la personne se présente.
   const caisseFront = caisseX + CAISSE.d / 2;
   items.push(put(TABLETTE_PMR, caisseFront + TABLETTE_PMR.d / 2, caisseY + CAISSE.w / 2 - 0.45, 90));
   // La zone « caisse » délimite le poste de travail : tout ce qui est mesuré à
